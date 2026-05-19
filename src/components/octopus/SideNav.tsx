@@ -1,53 +1,94 @@
-import { Bot, MessageSquareText, ListTodo, Database, BarChart3, Plus } from "lucide-react";
+import {
+  LayoutDashboard,
+  FileBarChart,
+  ShieldAlert,
+  Calculator,
+  Building2,
+  Store,
+  Package,
+  TrendingUp,
+  ShoppingCart,
+  Boxes,
+  LineChart,
+  Plug,
+  Users,
+  Settings,
+  Activity,
+  ChevronDown,
+  MessageSquarePlus,
+  Dot,
+} from "lucide-react";
 
-const items = [
-  { icon: Bot, label: "智能体", active: true, badge: "12" },
-  { icon: MessageSquareText, label: "历史问答" },
-  { icon: ListTodo, label: "任务中心", badge: "5" },
-  { icon: Database, label: "数据源" },
-  { icon: BarChart3, label: "报表中心" },
+const groups = [
+  {
+    icon: LayoutDashboard,
+    label: "AI 驾驶舱",
+    active: true,
+    open: true,
+    children: [
+      { label: "AI全域经营总览", active: true },
+      { label: "AI经营报表" },
+      { label: "AI风险监控" },
+    ],
+  },
+  { icon: Calculator, label: "AI 财税中心" },
+  { icon: Building2, label: "AI 公司管理" },
+  { icon: Store, label: "AI 店铺管理" },
+  { icon: Package, label: "AI 商品管理" },
+  { icon: TrendingUp, label: "AI 流量管理" },
+  { icon: ShoppingCart, label: "AI 订单管理" },
+  { icon: Boxes, label: "AI 库存管理" },
+  { icon: LineChart, label: "AI 市场分析" },
+  { icon: Plug, label: "AI 数据连接器" },
+  { icon: Users, label: "AI 协同与管理" },
+  { icon: Settings, label: "系统管理" },
+  { icon: Activity, label: "系统监控" },
 ];
 
 export const SideNav = () => {
   return (
-    <aside className="w-56 bg-card/70 backdrop-blur-md border-r border-border/60 flex flex-col py-4 px-3">
-      <button className="mb-4 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow hover:opacity-95 transition-opacity">
-        <Plus className="w-4 h-4" />
-        新建智能体
-      </button>
+    <aside className="w-56 bg-card/80 backdrop-blur-md border-r border-border/60 flex flex-col py-3 overflow-y-auto scrollbar-thin">
+      {groups.map((g, idx) => {
+        const Icon = g.icon;
+        const isGroup = !!g.children;
+        return (
+          <div key={g.label}>
+            <button
+              className={`mx-2 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all w-[calc(100%-1rem)] ${
+                g.active
+                  ? "bg-gradient-primary text-primary-foreground font-medium shadow-glow"
+                  : "text-foreground/80 hover:bg-muted/60"
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span className="flex-1 text-left">{g.label}</span>
+              {isGroup && <ChevronDown className={`w-3.5 h-3.5 ${g.open ? "" : "-rotate-90"}`} />}
+            </button>
 
-      <div className="text-[11px] font-medium text-muted-foreground px-3 mb-2 tracking-wider">AI 员工工作台</div>
-
-      <nav className="flex flex-col gap-1">
-        {items.map((item) => (
-          <button
-            key={item.label}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all group ${
-              item.active
-                ? "bg-accent text-accent-foreground font-medium shadow-soft"
-                : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-            }`}
-          >
-            <item.icon className={`w-4 h-4 ${item.active ? "text-primary" : ""}`} />
-            <span className="flex-1 text-left">{item.label}</span>
-            {item.badge && (
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-md ${
-                item.active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
-              }`}>
-                {item.badge}
-              </span>
+            {g.children && g.open && (
+              <div className="mt-1 mb-2 ml-6 mr-2 flex flex-col gap-0.5">
+                {g.children.map((c) => (
+                  <button
+                    key={c.label}
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs transition-all ${
+                      c.active
+                        ? "text-primary font-semibold bg-accent"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                    }`}
+                  >
+                    {c.active ? (
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                    ) : (
+                      <Dot className="w-3 h-3" />
+                    )}
+                    {c.label}
+                  </button>
+                ))}
+              </div>
             )}
-          </button>
-        ))}
-      </nav>
-
-      <div className="mt-auto p-3 rounded-xl bg-gradient-to-br from-accent to-primary/10 border border-primary/10">
-        <div className="text-xs font-medium text-foreground mb-1">本月任务额度</div>
-        <div className="text-[10px] text-muted-foreground mb-2">已使用 6,420 / 10,000</div>
-        <div className="h-1.5 bg-card rounded-full overflow-hidden">
-          <div className="h-full w-[64%] bg-gradient-primary rounded-full" />
-        </div>
-      </div>
+          </div>
+        );
+      })}
     </aside>
   );
 };
