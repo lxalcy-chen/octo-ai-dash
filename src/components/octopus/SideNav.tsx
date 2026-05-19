@@ -15,7 +15,7 @@ import {
   Settings,
   Activity,
   ChevronDown,
-  MessageSquarePlus,
+  
   Dot,
 } from "lucide-react";
 
