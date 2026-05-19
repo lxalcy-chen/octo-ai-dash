@@ -261,12 +261,10 @@ const AiBadge = () => (
   </button>
 );
 
-type Kpi = (typeof import("./Dashboard"))["kpis" extends never ? never : never];
-
 const CoreKpi = ({ k }: { k: any }) => {
   const Icon = k.icon;
   return (
-    <div className="col-span-3 lg:col-span-2 xl:col-span-1 relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-white via-blue-50/60 to-sky-100/40 p-5 shadow-card hover:shadow-glow transition-shadow group">
+    <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-white via-blue-50/70 to-sky-100/50 p-4 shadow-card hover:shadow-glow transition-shadow">
       <div className="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-gradient-primary opacity-15 blur-2xl" />
       <div className="flex items-center justify-between mb-3 relative">
         <div className="text-sm text-foreground/80 font-medium">{k.label}</div>
