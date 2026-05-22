@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f7fbff;
+        font-family: Arial, sans-serif;
+        color: #182338;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 24% 8%, rgba(104, 185, 255, 0.26), transparent 26%),
+          radial-gradient(circle at 86% 76%, rgba(47, 128, 237, 0.14), transparent 28%),
+          linear-gradient(180deg, #fbfdff 0%, #eef7ff 54%, #f7fbff 100%);
+      }
+
+      .backplane {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .grid {
+        position: absolute;
+        inset: -120px;
+        opacity: 0.54;
+        background-image:
+          linear-gradient(rgba(47, 128, 237, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(47, 128, 237, 0.08) 1px, transparent 1px);
+        background-size: 72px 72px;
+        transform: rotateX(58deg) rotateZ(-9deg) translateY(220px);
+        transform-origin: center bottom;
+      }
+
+      .halo {
+        position: absolute;
+        width: 760px;
+        height: 760px;
+        border-radius: 50%;
+        border: 1px solid rgba(47, 128, 237, 0.16);
+        left: 164px;
+        top: 554px;
+        opacity: 0.55;
+      }
+
+      .orbit {
+        position: absolute;
+        width: 900px;
+        height: 900px;
+        border-radius: 50%;
+        border: 1px solid rgba(104, 185, 255, 0.16);
+        left: 90px;
+        top: 450px;
+        opacity: 0.45;
+      }
+
+      .thread {
+        position: absolute;
+        width: 2px;
+        height: 420px;
+        background: linear-gradient(180deg, transparent, rgba(47, 128, 237, 0.34), transparent);
+        opacity: 0.36;
+        will-change: transform;
+      }
+
+      .thread.t1 { left: 154px; top: 320px; }
+      .thread.t2 { left: 792px; top: 710px; height: 520px; }
+      .thread.t3 { left: 908px; top: 270px; height: 360px; }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        overflow: hidden;
+      }
+
+      .scene-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 132px 76px 104px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 56px;
+      }
+
+      .eyebrow {
+        font-size: 22px;
+        line-height: 1;
+        letter-spacing: 0;
+        font-weight: 700;
+        color: rgba(24, 35, 56, 0.7);
+      }
+
+      .system-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 42px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(47, 128, 237, 0.18);
+        background: rgba(255, 255, 255, 0.62);
+        box-shadow: 0 18px 50px rgba(47, 128, 237, 0.08);
+        font-size: 16px;
+        font-weight: 700;
+        color: rgba(24, 35, 56, 0.7);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #2f80ed;
+        box-shadow: 0 0 18px rgba(47, 128, 237, 0.65);
+      }
+
+      .stage {
+        flex: 1;
+        position: relative;
+        min-height: 0;
+      }
+
+      .panel {
+        position: absolute;
+        border: 1px solid rgba(47, 128, 237, 0.14);
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 30px 90px rgba(47, 128, 237, 0.1);
+        backdrop-filter: blur(22px);
+        border-radius: 22px;
+        overflow: hidden;
+      }
+
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(220,235,250,0.16));
+        pointer-events: none;
+      }
+
+      .panel-inner {
+        position: relative;
+        height: 100%;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 28px;
+        font-size: 18px;
+        font-weight: 800;
+        color: rgba(24, 35, 56, 0.74);
+      }
+
+      .tiny {
+        font-size: 13px;
+        color: rgba(24, 35, 56, 0.68);
+        font-weight: 800;
+      }
+
+      .metric {
+        font-size: 46px;
+        line-height: 1;
+        font-weight: 850;
+        color: #182338;
+        letter-spacing: 0;
+      }
+
+      .metric.blue {
+        color: #2f80ed;
+      }
+
+      .ticker {
+        height: 52px;
+        overflow: hidden;
+      }
+
+      .ticker-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        will-change: transform;
+      }
+
+      .spark {
+        height: 78px;
+        display: flex;
+        align-items: end;
+        gap: 8px;
+      }
+
+      .bar {
+        flex: 1;
+        border-radius: 8px 8px 2px 2px;
+        background: linear-gradient(180deg, #68b9ff, #2f80ed);
+        transform-origin: bottom;
+        opacity: 0.76;
+        min-width: 8px;
+      }
+
+      .linebox {
+        position: relative;
+        height: 190px;
+        border-radius: 18px;
+        background:
+          linear-gradient(rgba(47,128,237,0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(47,128,237,0.06) 1px, transparent 1px);
+        background-size: 34px 34px;
+        overflow: hidden;
+      }
+
+      .profit-area {
+        position: absolute;
+        left: 34px;
+        right: 34px;
+        bottom: 32px;
+        height: 92px;
+        background: linear-gradient(180deg, rgba(47,128,237,0.2), rgba(47,128,237,0.03));
+        clip-path: polygon(0 72%, 14% 58%, 28% 48%, 44% 32%, 60% 24%, 76% 20%, 100% 12%, 100% 100%, 0 100%);
+        transform-origin: bottom;
+      }
+
+      .profit-line {
+        position: absolute;
+        left: 34px;
+        right: 34px;
+        bottom: 38px;
+        height: 92px;
+      }
+
+      .profit-line svg,
+      .roi-line svg,
+      .final-line svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .path-blue {
+        stroke: #2f80ed;
+        stroke-width: 5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .path-red {
+        stroke: #d84b5a;
+        stroke-width: 4;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .data-card-a { left: 34px; top: 92px; width: 430px; height: 236px; }
+      .data-card-b { right: 30px; top: 192px; width: 416px; height: 258px; }
+      .data-card-c { left: 86px; top: 430px; width: 628px; height: 300px; }
+      .data-card-d { right: 58px; bottom: 174px; width: 360px; height: 238px; }
+
+      .mini-ledger {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .ledger-row {
+        display: grid;
+        grid-template-columns: 1fr 76px;
+        gap: 12px;
+        align-items: center;
+        min-height: 28px;
+      }
+
+      .ledger-track {
+        height: 9px;
+        border-radius: 999px;
+        background: rgba(47,128,237,0.1);
+        overflow: hidden;
+      }
+
+      .ledger-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #68b9ff, #2f80ed);
+        transform-origin: left;
+      }
+
+      .ledger-row span {
+        font-size: 14px;
+        font-weight: 800;
+        color: rgba(24,35,56,0.78);
+        text-align: right;
+      }
+
+      .flow-field {
+        position: absolute;
+        inset: 94px 30px 110px;
+        pointer-events: none;
+      }
+
+      .flow {
+        position: absolute;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, rgba(47,128,237,0.32), transparent);
+        opacity: 0.48;
+        will-change: transform;
+      }
+
+      .flow.cost {
+        background: linear-gradient(90deg, transparent, rgba(216,75,90,0.46), transparent);
+      }
+
+      .margin-core {
+        position: absolute;
+        left: 210px;
+        top: 420px;
+        width: 660px;
+        height: 660px;
+        border-radius: 50%;
+        border: 1px solid rgba(47, 128, 237, 0.14);
+        background: radial-gradient(circle, rgba(47,128,237,0.13), rgba(255,255,255,0.08) 46%, transparent 68%);
+      }
+
+      .profit-chip {
+        position: absolute;
+        left: 348px;
+        top: 584px;
+        width: 384px;
+        height: 384px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(47, 128, 237, 0.2);
+        box-shadow: 0 34px 110px rgba(47, 128, 237, 0.12);
+        overflow: hidden;
+      }
+
+      .profit-chip::after {
+        position: absolute;
+        inset: auto 0 0;
+        height: 54%;
+        background: linear-gradient(180deg, rgba(104,185,255,0.2), rgba(47,128,237,0.08));
+        transform-origin: bottom;
+      }
+
+      .profit-fill {
+        position: absolute;
+        inset: auto 0 0;
+        height: 54%;
+        background: linear-gradient(180deg, rgba(104,185,255,0.2), rgba(47,128,237,0.08));
+        transform-origin: bottom;
+        z-index: 1;
+      }
+
+      .profit-chip-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .chip-label {
+        font-size: 18px;
+        font-weight: 850;
+        color: rgba(24,35,56,0.76);
+      }
+
+      .chip-value {
+        margin-top: 14px;
+        font-size: 72px;
+        line-height: 1;
+        font-weight: 900;
+        color: #2f80ed;
+      }
+
+      .cost-node {
+        position: absolute;
+        width: 122px;
+        height: 122px;
+        border-radius: 50%;
+        border: 1px solid rgba(216, 75, 90, 0.18);
+        background: rgba(255,255,255,0.76);
+        box-shadow: 0 22px 54px rgba(216,75,90,0.08);
+      }
+
+      .cost-node::after {
+        content: "";
+        position: absolute;
+        inset: 36px;
+        border-radius: 50%;
+        background: rgba(216,75,90,0.18);
+      }
+
+      .cost-node.n1 { left: 146px; top: 372px; }
+      .cost-node.n2 { right: 132px; top: 404px; }
+      .cost-node.n3 { left: 104px; top: 886px; }
+      .cost-node.n4 { right: 94px; top: 910px; }
+      .cost-node.n5 { left: 464px; top: 258px; }
+      .cost-node.n6 { left: 476px; bottom: 278px; }
+
+      .roi-panel {
+        left: 78px;
+        bottom: 162px;
+        width: 462px;
+        height: 228px;
+      }
+
+      .roi-line {
+        flex: 1;
+        min-height: 116px;
+      }
+
+      .pressure-board {
+        left: 58px;
+        top: 208px;
+        width: 720px;
+        height: 690px;
+      }
+
+      .pressure-board .panel-inner {
+        padding: 30px;
+      }
+
+      .growth-column {
+        position: absolute;
+        right: 58px;
+        top: 250px;
+        width: 222px;
+        height: 560px;
+        display: flex;
+        align-items: end;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .tall-bar {
+        width: 42px;
+        border-radius: 12px 12px 2px 2px;
+        background: linear-gradient(180deg, rgba(104,185,255,0.9), rgba(47,128,237,0.42));
+        transform-origin: bottom;
+      }
+
+      .net-card {
+        left: 94px;
+        top: 520px;
+        width: 560px;
+        height: 310px;
+        z-index: 3;
+      }
+
+      .net-value {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+      }
+
+      .net-number {
+        font-size: 82px;
+        line-height: 1;
+        font-weight: 900;
+        color: #d84b5a;
+      }
+
+      .ghost-number {
+        font-size: 32px;
+        font-weight: 900;
+        color: rgba(47,128,237,0.92);
+      }
+
+      .alert-stack {
+        position: absolute;
+        right: 58px;
+        bottom: 350px;
+        width: 392px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .alert {
+        height: 72px;
+        border-radius: 18px;
+        border: 1px solid rgba(216,75,90,0.18);
+        background: rgba(255,255,255,0.74);
+        box-shadow: 0 18px 48px rgba(216,75,90,0.07);
+        display: grid;
+        grid-template-columns: 50px 1fr 48px;
+        align-items: center;
+        padding: 0 18px;
+        gap: 10px;
+      }
+
+      .alert-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(216,75,90,0.12);
+        border: 1px solid rgba(216,75,90,0.24);
+      }
+
+      .alert-copy {
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(24,35,56,0.14);
+      }
+
+      .alert-meter {
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(216,75,90,0.22);
+      }
+
+      .squeeze {
+        position: absolute;
+        left: 92px;
+        bottom: 210px;
+        width: 560px;
+        height: 190px;
+        border-radius: 28px;
+        border: 1px solid rgba(47,128,237,0.12);
+        overflow: hidden;
+        background: rgba(255,255,255,0.58);
+      }
+
+      .squeeze-blue,
+      .squeeze-red {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+      }
+
+      .squeeze-blue {
+        left: 0;
+        width: 68%;
+        background: linear-gradient(90deg, rgba(47,128,237,0.14), rgba(104,185,255,0.24));
+        transform-origin: left;
+      }
+
+      .squeeze-red {
+        right: 0;
+        width: 46%;
+        background: linear-gradient(90deg, rgba(216,75,90,0), rgba(216,75,90,0.2));
+        transform-origin: right;
+      }
+
+      .ai-shell {
+        left: 76px;
+        top: 202px;
+        width: 928px;
+        height: 1260px;
+      }
+
+      .ai-shell .panel-inner {
+        padding: 34px;
+      }
+
+      .ai-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 6px;
+      }
+
+      .ai-tile {
+        height: 164px;
+        border-radius: 20px;
+        border: 1px solid rgba(47,128,237,0.13);
+        background: rgba(247,251,255,0.68);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      .ai-tile-title {
+        font-size: 17px;
+        font-weight: 850;
+        color: rgba(24,35,56,0.74);
+      }
+
+      .ai-tile-line {
+        height: 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(47,128,237,0.14), rgba(47,128,237,0.42));
+        transform-origin: left;
+      }
+
+      .final-chart {
+        margin-top: 18px;
+        height: 390px;
+        border-radius: 26px;
+        border: 1px solid rgba(47,128,237,0.13);
+        background:
+          linear-gradient(rgba(47,128,237,0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(47,128,237,0.05) 1px, transparent 1px),
+          rgba(255,255,255,0.54);
+        background-size: 42px 42px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .final-line {
+        position: absolute;
+        inset: 54px 44px 44px;
+      }
+
+      .scan {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 160px;
+        background: linear-gradient(90deg, transparent, rgba(104,185,255,0.26), transparent);
+        filter: blur(2px);
+        opacity: 0.86;
+        will-change: transform;
+      }
+
+      .result-panel {
+        position: absolute;
+        left: 114px;
+        right: 114px;
+        bottom: 230px;
+        height: 196px;
+        border-radius: 30px;
+        background: rgba(255,255,255,0.8);
+        border: 1px solid rgba(47,128,237,0.18);
+        box-shadow: 0 34px 100px rgba(47,128,237,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+      }
+
+      .result-title {
+        font-size: 26px;
+        font-weight: 900;
+        color: rgba(24,35,56,0.78);
+      }
+
+      .result-value {
+        font-size: 62px;
+        line-height: 1;
+        font-weight: 900;
+        color: #2f80ed;
+      }
+
+      .transition {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .wipe {
+        position: absolute;
+        left: -36%;
+        top: -10%;
+        width: 42%;
+        height: 120%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), rgba(104,185,255,0.22), transparent);
+        transform: skewX(-12deg);
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="backplane" data-layout-ignore>
+        <div class="grid"></div>
+        <div class="halo"></div>
+        <div class="orbit"></div>
+        <div class="thread t1"></div>
+        <div class="thread t2"></div>
+        <div class="thread t3"></div>
+      </div>
+
+      <section id="scene-growth" class="clip scene" data-start="0" data-duration="5.45" data-track-index="1">
+        <div class="scene-content">
+          <div class="header">
+            <div class="eyebrow">ECOMMERCE OPERATING SYSTEM</div>
+            <div class="system-pill"><span class="dot"></span> LIVE GROWTH</div>
+          </div>
+          <div class="stage">
+            <div class="panel data-card-a">
+              <div class="panel-inner">
+                <div class="label-row"><span>GMV</span><span class="tiny">+42%</span></div>
+                <div class="ticker" data-layout-allow-overflow>
+                  <div class="ticker-stack gmv-stack">
+                    <div class="metric blue">$1.28M</div>
+                    <div class="metric blue">$1.63M</div>
+                    <div class="metric blue">$2.04M</div>
+                    <div class="metric blue">$2.47M</div>
+                  </div>
+                </div>
+                <div class="spark">
+                  <div class="bar" style="height:34%"></div>
+                  <div class="bar" style="height:42%"></div>
+                  <div class="bar" style="height:48%"></div>
+                  <div class="bar" style="height:58%"></div>
+                  <div class="bar" style="height:72%"></div>
+                  <div class="bar" style="height:86%"></div>
+                  <div class="bar" style="height:96%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel data-card-b">
+              <div class="panel-inner">
+                <div class="label-row"><span>ORDERS</span><span class="tiny">REFRESH</span></div>
+                <div class="ticker" data-layout-allow-overflow>
+                  <div class="ticker-stack order-stack">
+                    <div class="metric">18,204</div>
+                    <div class="metric">24,881</div>
+                    <div class="metric">31,706</div>
+                    <div class="metric">39,540</div>
+                  </div>
+                </div>
+                <div class="mini-ledger">
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:74%"></div></div><span>PAID</span></div>
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:88%"></div></div><span>SHIP</span></div>
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:62%"></div></div><span>ADS</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel data-card-c">
+              <div class="panel-inner">
+                <div class="label-row"><span>SALES MOMENTUM</span><span class="tiny">REAL TIME</span></div>
+                <div class="linebox">
+                  <div class="profit-area"></div>
+                  <div class="profit-line">
+                    <svg viewBox="0 0 560 120" aria-hidden="true">
+                      <path class="path-blue growth-path" d="M0 92 C68 82 86 72 142 68 C220 60 236 38 300 36 C390 32 420 18 560 12"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel data-card-d">
+              <div class="panel-inner">
+                <div class="label-row"><span>AD SPEND</span><span class="tiny">RISING</span></div>
+                <div class="metric blue">+31%</div>
+                <div class="mini-ledger">
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:54%"></div></div><span>Q1</span></div>
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:72%"></div></div><span>Q2</span></div>
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:91%"></div></div><span>NOW</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-field" data-layout-ignore>
+              <div class="flow" style="left:90px; top:100px; width:360px"></div>
+              <div class="flow" style="right:120px; top:240px; width:430px"></div>
+              <div class="flow" style="left:160px; top:620px; width:560px"></div>
+              <div class="flow" style="right:80px; bottom:260px; width:420px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-costs" class="clip scene" data-start="4.7" data-duration="5.8" data-track-index="2">
+        <div class="scene-content">
+          <div class="header">
+            <div class="eyebrow">HIDDEN COST STREAMS</div>
+            <div class="system-pill"><span class="dot"></span> ROI UNSTABLE</div>
+          </div>
+          <div class="stage">
+            <div class="margin-core"></div>
+            <div class="profit-chip">
+              <div class="profit-fill"></div>
+              <div class="profit-chip-content">
+                <div class="chip-label">GROSS PROFIT</div>
+                <div class="chip-value">18.6%</div>
+              </div>
+            </div>
+            <div class="cost-node n1"></div>
+            <div class="cost-node n2"></div>
+            <div class="cost-node n3"></div>
+            <div class="cost-node n4"></div>
+            <div class="cost-node n5"></div>
+            <div class="cost-node n6"></div>
+            <div class="panel roi-panel">
+              <div class="panel-inner">
+                <div class="label-row"><span>ROI SIGNAL</span><span class="tiny">VOLATILE</span></div>
+                <div class="roi-line">
+                  <svg viewBox="0 0 390 122" aria-hidden="true">
+                    <path class="path-blue roi-blue" d="M0 42 C44 30 62 94 104 78 C152 58 160 28 204 46 C242 62 244 106 288 86 C330 66 344 38 390 72"></path>
+                    <path class="path-red roi-red" d="M0 82 C48 80 70 96 112 88 C158 80 188 110 234 96 C282 84 320 102 390 92"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="flow-field" data-layout-ignore>
+              <div class="flow cost" style="left:20px; top:210px; width:410px"></div>
+              <div class="flow cost" style="right:12px; top:290px; width:450px"></div>
+              <div class="flow cost" style="left:80px; top:660px; width:520px"></div>
+              <div class="flow cost" style="right:30px; top:840px; width:540px"></div>
+              <div class="flow cost" style="left:210px; bottom:260px; width:600px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-pressure" class="clip scene" data-start="9.5" data-duration="5.8" data-track-index="3">
+        <div class="scene-content">
+          <div class="header">
+            <div class="eyebrow">BUSINESS PRESSURE</div>
+            <div class="system-pill"><span class="dot"></span> WARNING LAYER</div>
+          </div>
+          <div class="stage">
+            <div class="panel pressure-board">
+              <div class="panel-inner">
+                <div class="label-row"><span>REVENUE STILL RISING</span><span class="tiny">BACK OFFICE</span></div>
+                <div class="linebox" style="height:260px">
+                  <div class="profit-area" style="height:138px"></div>
+                  <div class="profit-line" style="height:170px">
+                    <svg viewBox="0 0 640 180" aria-hidden="true">
+                      <path class="path-blue pressure-growth" d="M0 134 C88 118 128 92 188 94 C270 96 292 60 366 58 C470 54 520 32 640 20"></path>
+                      <path class="path-red pressure-cost" d="M0 154 C86 148 132 144 190 128 C276 104 306 110 374 86 C484 50 532 64 640 42"></path>
+                    </svg>
+                  </div>
+                </div>
+                <div class="mini-ledger">
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:92%"></div></div><span>GMV</span></div>
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:84%"></div></div><span>ORDERS</span></div>
+                  <div class="ledger-row"><div class="ledger-track"><div class="ledger-fill" style="width:97%"></div></div><span>COST</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="growth-column">
+              <div class="tall-bar" style="height:62%"></div>
+              <div class="tall-bar" style="height:78%"></div>
+              <div class="tall-bar" style="height:94%"></div>
+            </div>
+            <div class="panel net-card">
+              <div class="panel-inner">
+                <div class="label-row"><span>NET PROFIT</span><span class="tiny">COMPRESSED</span></div>
+                <div class="net-value">
+                  <div class="net-number">3.2%</div>
+                  <div class="ghost-number">from 12.8%</div>
+                </div>
+                <div class="squeeze" style="position:relative; left:auto; bottom:auto; width:100%; height:96px; border-radius:20px">
+                  <div class="squeeze-blue"></div>
+                  <div class="squeeze-red"></div>
+                </div>
+              </div>
+            </div>
+            <div class="alert-stack">
+              <div class="alert"><div class="alert-icon"></div><div class="alert-copy"></div><div class="alert-meter"></div></div>
+              <div class="alert"><div class="alert-icon"></div><div class="alert-copy" style="width:74%"></div><div class="alert-meter"></div></div>
+              <div class="alert"><div class="alert-icon"></div><div class="alert-copy" style="width:58%"></div><div class="alert-meter"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-ai" class="clip scene" data-start="14.4" data-duration="5.6" data-track-index="4">
+        <div class="scene-content">
+          <div class="header">
+            <div class="eyebrow">AI PROFIT ANALYSIS</div>
+            <div class="system-pill"><span class="dot"></span> CLARITY RESTORED</div>
+          </div>
+          <div class="stage">
+            <div class="panel ai-shell">
+              <div class="panel-inner">
+                <div class="label-row"><span>REAL PROFIT ENGINE</span><span class="tiny">AUTO ANALYSIS</span></div>
+                <div class="ai-grid">
+                  <div class="ai-tile"><div class="ai-tile-title">TAX ESTIMATE</div><div class="ai-tile-line" style="width:84%"></div></div>
+                  <div class="ai-tile"><div class="ai-tile-title">RISK SCAN</div><div class="ai-tile-line" style="width:68%"></div></div>
+                  <div class="ai-tile"><div class="ai-tile-title">MARGIN CHANGE</div><div class="ai-tile-line" style="width:76%"></div></div>
+                  <div class="ai-tile"><div class="ai-tile-title">COST MODEL</div><div class="ai-tile-line" style="width:91%"></div></div>
+                </div>
+                <div class="final-chart">
+                  <div class="scan" data-layout-allow-overflow></div>
+                  <div class="final-line">
+                    <svg viewBox="0 0 800 292" aria-hidden="true">
+                      <path class="path-red final-cost" d="M0 196 C120 178 190 166 270 138 C386 98 450 112 552 76 C660 42 704 46 800 28"></path>
+                      <path class="path-blue final-profit" d="M0 216 C132 210 190 206 276 188 C392 160 456 170 558 134 C672 96 720 106 800 82"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="result-panel">
+              <div>
+                <div class="tiny">SYSTEM RESULT</div>
+                <div class="result-title">TRUE MARGIN VISIBLE</div>
+              </div>
+              <div class="result-value">6.8%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="transition-1" class="clip transition" data-layout-allow-overflow data-start="4.55" data-duration="0.95" data-track-index="8"><div class="wipe"></div></div>
+      <div id="transition-2" class="clip transition" data-layout-allow-overflow data-start="9.35" data-duration="0.95" data-track-index="9"><div class="wipe"></div></div>
+      <div id="transition-3" class="clip transition" data-layout-allow-overflow data-start="14.25" data-duration="0.95" data-track-index="10"><div class="wipe"></div></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({
+        paused: true,
+        defaults: { ease: "power3.out" },
+      });
+
+      gsap.set(".growth-path, .roi-blue, .roi-red, .pressure-growth, .pressure-cost, .final-cost, .final-profit", {
+        strokeDasharray: 900,
+        strokeDashoffset: 900,
+      });
+
+      tl.to(".grid", { opacity: 0.72, duration: 10, repeat: 1, yoyo: true, ease: "sine.inOut" }, 0);
+      tl.to(".halo", { scale: 1.08, rotation: 18, duration: 20, ease: "none" }, 0);
+      tl.to(".orbit", { scale: 0.96, rotation: -14, duration: 20, ease: "none" }, 0);
+      tl.to(".thread", { y: -180, duration: 6, stagger: 0.7, repeat: 3, ease: "sine.inOut", yoyo: true }, 0);
+
+      tl.from("#scene-growth .header", { opacity: 0, y: 34, duration: 0.7 }, 0.1);
+      tl.from("#scene-growth .panel", { opacity: 0, y: 56, scale: 0.97, duration: 0.9, stagger: 0.12 }, 0.25);
+      tl.from("#scene-growth .bar", { scaleY: 0.16, opacity: 0.2, duration: 0.9, stagger: 0.04 }, 0.65);
+      tl.to(".growth-path", { strokeDashoffset: 0, duration: 1.25, ease: "power2.out" }, 0.85);
+      tl.to(".gmv-stack", { y: -186, duration: 4.1, ease: "steps(3)" }, 0.55);
+      tl.to(".order-stack", { y: -186, duration: 4.1, ease: "steps(3)" }, 0.7);
+      tl.from("#scene-growth .flow", { opacity: 0, x: -160, duration: 0.42, stagger: 0.08 }, 0.9);
+      tl.to("#scene-growth .flow", { x: 220, duration: 3.2, stagger: 0.18, ease: "sine.inOut" }, 1.42);
+
+      tl.to("#transition-1 .wipe", { opacity: 1, x: 1540, duration: 0.95, ease: "power2.inOut" }, 4.55);
+
+      tl.from("#scene-costs .header", { opacity: 0, y: 34, duration: 0.7 }, 4.82);
+      tl.from("#scene-costs .margin-core", { opacity: 0, scale: 0.86, duration: 0.9 }, 4.9);
+      tl.from("#scene-costs .profit-chip", { opacity: 0, scale: 0.82, duration: 0.85 }, 5.04);
+      tl.from("#scene-costs .cost-node", { opacity: 0, scale: 0.52, duration: 0.75, stagger: 0.1 }, 5.45);
+      tl.from("#scene-costs .roi-panel", { opacity: 0, y: 50, scale: 0.98, duration: 0.8 }, 5.65);
+      tl.to(".roi-blue", { strokeDashoffset: 0, duration: 1.35 }, 5.9);
+      tl.to(".roi-red", { strokeDashoffset: 0, duration: 1.35 }, 6.1);
+      tl.from("#scene-costs .flow.cost", { opacity: 0, x: -220, duration: 0.38, stagger: 0.08 }, 6.0);
+      tl.to("#scene-costs .flow.cost", { x: 330, duration: 3.7, stagger: 0.12, ease: "sine.inOut" }, 6.58);
+      tl.to(".profit-chip", { scale: 0.76, duration: 3.3, ease: "power2.inOut" }, 6.25);
+      tl.to(".profit-fill", { scaleY: 0.28, duration: 3.1, ease: "power2.inOut" }, 6.35);
+      tl.to(".cost-node", { scale: 1.22, duration: 2.4, stagger: 0.08, ease: "sine.inOut" }, 7.2);
+
+      tl.to("#transition-2 .wipe", { opacity: 1, x: 1540, duration: 0.95, ease: "power2.inOut" }, 9.35);
+
+      tl.from("#scene-pressure .header", { opacity: 0, y: 34, duration: 0.7 }, 9.68);
+      tl.from("#scene-pressure .pressure-board", { opacity: 0, y: 50, scale: 0.98, duration: 0.85 }, 9.82);
+      tl.from("#scene-pressure .tall-bar", { opacity: 0.25, scaleY: 0.22, duration: 0.9, stagger: 0.08 }, 10.05);
+      tl.to(".pressure-growth", { strokeDashoffset: 0, duration: 1.25 }, 10.15);
+      tl.to(".pressure-cost", { strokeDashoffset: 0, duration: 1.25 }, 10.45);
+      tl.from("#scene-pressure .net-card", { opacity: 0, y: 64, scale: 0.96, duration: 0.82 }, 11.0);
+      tl.from("#scene-pressure .alert", { opacity: 0, x: 70, duration: 0.7, stagger: 0.18 }, 11.7);
+      tl.to("#scene-pressure", { scale: 1.035, duration: 4.0, ease: "sine.inOut" }, 10.45);
+      tl.to(".squeeze-blue", { scaleX: 0.36, duration: 3.2, ease: "power2.inOut" }, 11.4);
+      tl.to(".squeeze-red", { scaleX: 1.28, duration: 3.2, ease: "power2.inOut" }, 11.4);
+      tl.to(".alert-icon", { backgroundColor: "rgba(216,75,90,0.28)", duration: 0.7, stagger: 0.18, yoyo: true, repeat: 3 }, 12.1);
+
+      tl.to("#transition-3 .wipe", { opacity: 1, x: 1540, duration: 0.95, ease: "power2.inOut" }, 14.25);
+
+      tl.from("#scene-ai .header", { opacity: 0, y: 34, duration: 0.7 }, 14.62);
+      tl.from("#scene-ai .ai-shell", { opacity: 0, y: 58, scale: 0.98, duration: 0.9 }, 14.75);
+      tl.from("#scene-ai .ai-tile", { opacity: 0, y: 28, duration: 0.65, stagger: 0.11 }, 15.12);
+      tl.from("#scene-ai .ai-tile-line", { scaleX: 0.15, opacity: 0.25, duration: 0.8, stagger: 0.08 }, 15.55);
+      tl.from("#scene-ai .final-chart", { opacity: 0, y: 34, duration: 0.8 }, 15.85);
+      tl.to(".scan", { x: 820, duration: 2.55, ease: "power2.inOut" }, 16.05);
+      tl.to(".final-cost", { strokeDashoffset: 0, duration: 1.45 }, 16.2);
+      tl.to(".final-profit", { strokeDashoffset: 0, duration: 1.45 }, 16.45);
+      tl.from(".result-panel", { opacity: 0, y: 58, scale: 0.97, duration: 0.8 }, 17.55);
+      tl.to("#scene-ai", { scale: 1.012, duration: 4.4, ease: "sine.inOut" }, 15.0);
+      tl.to(".result-panel", { opacity: 0.92, duration: 1.2 }, 18.6);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

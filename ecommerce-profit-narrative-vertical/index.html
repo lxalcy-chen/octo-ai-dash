@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f8fcff;
+        color: #172338;
+        font-family: sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 20% 8%, rgba(117,195,255,0.24), transparent 24%),
+          radial-gradient(circle at 88% 18%, rgba(47,128,237,0.12), transparent 28%),
+          linear-gradient(180deg, #fbfdff 0%, #ecf7ff 58%, #f8fcff 100%);
+      }
+
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .grid {
+        position: absolute;
+        inset: -120px;
+        opacity: 0.65;
+        background-image:
+          linear-gradient(rgba(47,128,237,0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(47,128,237,0.055) 1px, transparent 1px);
+        background-size: 72px 72px;
+      }
+
+      .depth-ring {
+        position: absolute;
+        left: 140px;
+        top: 170px;
+        width: 800px;
+        height: 800px;
+        border-radius: 50%;
+        border: 1px solid rgba(47,128,237,0.12);
+        opacity: 0.65;
+      }
+
+      .subtitle-clear {
+        position: absolute;
+        left: 0;
+        top: 1210px;
+        width: 1080px;
+        height: 200px;
+        z-index: 18;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(248,252,255,0.9), rgba(248,252,255,0.96));
+      }
+
+      .lower-atmosphere {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        top: 1452px;
+        height: 250px;
+        opacity: 0.18;
+        overflow: hidden;
+      }
+
+      .soft-stream {
+        position: absolute;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, rgba(47,128,237,0.55), transparent);
+      }
+
+      .soft-stream:nth-child(1) { top: 28px; left: 0; width: 520px; }
+      .soft-stream:nth-child(2) { top: 92px; right: 20px; width: 620px; }
+      .soft-stream:nth-child(3) { top: 162px; left: 180px; width: 690px; }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        overflow: hidden;
+      }
+
+      .scene-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 82px 62px 72px;
+      }
+
+      .pill {
+        position: absolute;
+        top: 82px;
+        left: 62px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(47,128,237,0.16);
+        background: rgba(255,255,255,0.72);
+        box-shadow: 0 18px 48px rgba(47,128,237,0.08);
+        font-size: 19px;
+        font-weight: 850;
+        color: rgba(23,35,56,0.78);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #2f80ed;
+        box-shadow: 0 0 18px rgba(47,128,237,0.46);
+      }
+
+      .panel {
+        position: absolute;
+        border-radius: 26px;
+        border: 1px solid rgba(47,128,237,0.14);
+        background: rgba(255,255,255,0.76);
+        box-shadow: 0 28px 82px rgba(47,128,237,0.1);
+        backdrop-filter: blur(22px);
+        overflow: hidden;
+      }
+
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.74), rgba(234,245,255,0.2));
+        pointer-events: none;
+      }
+
+      .inner {
+        position: relative;
+        height: 100%;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 30px;
+      }
+
+      .label {
+        font-size: 23px;
+        font-weight: 900;
+        color: rgba(23,35,56,0.8);
+      }
+
+      .hint {
+        font-size: 17px;
+        font-weight: 850;
+        color: rgba(23,35,56,0.76);
+      }
+
+      .num {
+        font-size: 58px;
+        line-height: 1;
+        font-weight: 900;
+        color: #2f80ed;
+      }
+
+      .sales-cluster {
+        position: absolute;
+        left: 64px;
+        top: 146px;
+        width: 952px;
+        height: 352px;
+        z-index: 5;
+      }
+
+      .sales-layout {
+        display: grid;
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 20px;
+        height: 100%;
+      }
+
+      .chart {
+        position: relative;
+        height: 188px;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(47,128,237,0.08);
+        background:
+          linear-gradient(rgba(47,128,237,0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(47,128,237,0.06) 1px, transparent 1px);
+        background-size: 34px 34px;
+      }
+
+      svg { width: 100%; height: 100%; overflow: visible; }
+
+      .blue-line, .red-line {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .blue-line { stroke: #2f80ed; stroke-width: 5; }
+      .red-line { stroke: #d84b5a; stroke-width: 5; }
+
+      .bar-field {
+        height: 178px;
+        display: flex;
+        align-items: end;
+        gap: 12px;
+      }
+
+      .bar {
+        flex: 1;
+        min-width: 10px;
+        border-radius: 10px 10px 2px 2px;
+        background: linear-gradient(180deg, #75c3ff, #2f80ed);
+        transform-origin: bottom;
+      }
+
+      .data-ribbon {
+        position: absolute;
+        height: 8px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, rgba(47,128,237,0.34), transparent);
+        z-index: 3;
+      }
+
+      .r1 { left: 100px; top: 540px; width: 360px; }
+      .r2 { right: 96px; top: 592px; width: 430px; }
+      .r3 { left: 186px; top: 676px; width: 610px; }
+
+      .profit-engine {
+        position: absolute;
+        left: 112px;
+        top: 560px;
+        width: 856px;
+        height: 318px;
+        z-index: 8;
+      }
+
+      .profit-track {
+        position: relative;
+        height: 116px;
+        border-radius: 26px;
+        background: rgba(47,128,237,0.08);
+        border: 1px solid rgba(47,128,237,0.12);
+        overflow: hidden;
+      }
+
+      .profit-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 78%;
+        border-radius: 26px;
+        background: linear-gradient(90deg, rgba(47,128,237,0.32), rgba(117,195,255,0.52));
+        transform-origin: left;
+      }
+
+      .pressure-face {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 22%;
+        background: linear-gradient(90deg, transparent, rgba(216,75,90,0.24));
+        transform-origin: right;
+      }
+
+      .profit-needle {
+        position: absolute;
+        top: -18px;
+        bottom: -18px;
+        left: 74%;
+        width: 4px;
+        border-radius: 999px;
+        background: rgba(216,75,90,0.62);
+        box-shadow: 0 0 22px rgba(216,75,90,0.18);
+      }
+
+      .compression-lines {
+        position: relative;
+        height: 116px;
+        border-radius: 20px;
+        overflow: hidden;
+        background:
+          linear-gradient(rgba(47,128,237,0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(47,128,237,0.055) 1px, transparent 1px);
+        background-size: 34px 34px;
+      }
+
+      .cost-chip {
+        position: absolute;
+        width: 166px;
+        height: 108px;
+        border-radius: 22px;
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px;
+        border: 1px solid rgba(47,128,237,0.13);
+        background: rgba(255,255,255,0.78);
+        box-shadow: 0 20px 60px rgba(47,128,237,0.08);
+        z-index: 7;
+      }
+
+      .icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, rgba(47,128,237,0.16), rgba(117,195,255,0.28));
+        position: relative;
+      }
+
+      .icon::after {
+        content: "";
+        position: absolute;
+        left: 9px;
+        right: 9px;
+        top: 17px;
+        height: 4px;
+        border-radius: 99px;
+        background: rgba(47,128,237,0.58);
+      }
+
+      .cost-chip span {
+        font-size: 20px;
+        font-weight: 900;
+        color: rgba(23,35,56,0.8);
+      }
+
+      .chip-left-1 { left: 36px; top: 524px; }
+      .chip-left-2 { left: 56px; top: 680px; }
+      .chip-left-3 { left: 96px; top: 842px; }
+      .chip-right-1 { right: 36px; top: 524px; }
+      .chip-right-2 { right: 56px; top: 680px; }
+
+      .funnel {
+        position: absolute;
+        left: 392px;
+        top: 882px;
+        width: 296px;
+        height: 230px;
+        z-index: 9;
+      }
+
+      .funnel-ring {
+        position: absolute;
+        left: 0;
+        top: 16px;
+        width: 296px;
+        height: 96px;
+        border-radius: 50%;
+        border: 2px solid rgba(216,75,90,0.2);
+        background: radial-gradient(circle, rgba(216,75,90,0.18), rgba(255,255,255,0.08) 54%, transparent 70%);
+      }
+
+      .funnel-core {
+        position: absolute;
+        left: 78px;
+        top: 52px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(216,75,90,0.38), rgba(216,75,90,0.1) 50%, transparent 72%);
+      }
+
+      .pressure-board {
+        position: absolute;
+        left: 86px;
+        top: 182px;
+        width: 908px;
+        height: 366px;
+        z-index: 5;
+      }
+
+      .thin-profit {
+        position: absolute;
+        left: 160px;
+        top: 610px;
+        width: 760px;
+        height: 270px;
+        z-index: 8;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        flex: 1;
+      }
+
+      .mini {
+        border-radius: 20px;
+        border: 1px solid rgba(47,128,237,0.12);
+        background: rgba(248,252,255,0.66);
+        padding: 18px;
+        overflow: hidden;
+      }
+
+      .mini h3 {
+        font-size: 22px;
+        font-weight: 900;
+        color: rgba(23,35,56,0.78);
+      }
+
+      .meter {
+        margin-top: 26px;
+        height: 16px;
+        border-radius: 999px;
+        background: rgba(47,128,237,0.1);
+        overflow: hidden;
+      }
+
+      .meter-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #75c3ff, #2f80ed);
+        transform-origin: left;
+      }
+
+      .meter-fill.red {
+        background: linear-gradient(90deg, rgba(216,75,90,0.24), rgba(216,75,90,0.58));
+      }
+
+      .risk-stack {
+        position: absolute;
+        left: 106px;
+        top: 884px;
+        width: 868px;
+        height: 190px;
+        z-index: 8;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .risk {
+        border-radius: 24px;
+        border: 1px solid rgba(216,75,90,0.16);
+        background: rgba(255,255,255,0.72);
+        box-shadow: 0 20px 58px rgba(216,75,90,0.07);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        font-weight: 900;
+        color: rgba(23,35,56,0.82);
+      }
+
+      .ai-field {
+        position: absolute;
+        left: 80px;
+        top: 142px;
+        width: 920px;
+        height: 780px;
+        z-index: 8;
+      }
+
+      .ai-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .ai-card {
+        height: 136px;
+        border-radius: 22px;
+        border: 1px solid rgba(47,128,237,0.13);
+        background: rgba(248,252,255,0.7);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .ai-card span {
+        font-size: 22px;
+        font-weight: 900;
+        color: rgba(23,35,56,0.82);
+      }
+
+      .ai-card div {
+        height: 11px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(47,128,237,0.18), rgba(47,128,237,0.55));
+        transform-origin: left;
+      }
+
+      .ai-chart {
+        position: relative;
+        margin-top: 22px;
+        height: 376px;
+        border-radius: 28px;
+        border: 1px solid rgba(47,128,237,0.13);
+        background:
+          linear-gradient(rgba(47,128,237,0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(47,128,237,0.055) 1px, transparent 1px),
+          rgba(255,255,255,0.56);
+        background-size: 42px 42px;
+        overflow: hidden;
+      }
+
+      .scan {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -140px;
+        width: 140px;
+        background: linear-gradient(90deg, transparent, rgba(117,195,255,0.32), transparent);
+        opacity: 0.82;
+      }
+
+      .final-result {
+        position: absolute;
+        left: 202px;
+        top: 964px;
+        width: 676px;
+        height: 132px;
+        border-radius: 30px;
+        border: 1px solid rgba(47,128,237,0.16);
+        background: rgba(255,255,255,0.78);
+        box-shadow: 0 26px 82px rgba(47,128,237,0.09);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 38px;
+        z-index: 10;
+      }
+
+      .final-result span {
+        font-size: 25px;
+        font-weight: 900;
+        color: rgba(23,35,56,0.82);
+      }
+
+      .final-result strong {
+        font-size: 56px;
+        color: #2f80ed;
+      }
+
+      .data-dot {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(47,128,237,0.38);
+        z-index: 6;
+      }
+
+      .data-dot.red { background: rgba(216,75,90,0.42); }
+
+      .wipe {
+        position: absolute;
+        left: -44%;
+        top: -8%;
+        width: 42%;
+        height: 116%;
+        z-index: 30;
+        opacity: 0;
+        transform: skewX(-11deg);
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.92), rgba(117,195,255,0.2), transparent);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+      <div class="backdrop" data-layout-ignore>
+        <div class="grid"></div>
+        <div class="depth-ring"></div>
+        <div class="lower-atmosphere">
+          <div class="soft-stream"></div>
+          <div class="soft-stream"></div>
+          <div class="soft-stream"></div>
+        </div>
+      </div>
+
+      <section id="growth" class="clip scene" data-start="0" data-duration="5.6" data-track-index="1">
+        <div class="scene-content">
+          <div class="pill"><span class="dot"></span>成交增长</div>
+          <div class="panel sales-cluster">
+            <div class="inner">
+              <div class="row"><span class="label">销售额</span><span class="hint">持续上升</span></div>
+              <div class="sales-layout">
+                <div>
+                  <div class="num">¥312万</div>
+                  <div class="chart">
+                    <svg viewBox="0 0 440 168" aria-hidden="true">
+                      <path class="blue-line sales-line" d="M12 132 C68 120 96 96 150 94 C222 90 244 58 310 54 C372 50 386 28 430 22"/>
+                    </svg>
+                  </div>
+                </div>
+                <div>
+                  <div class="row"><span class="label">订单量</span><span class="hint">刷新</span></div>
+                  <div class="bar-field">
+                    <div class="bar" style="height:34%"></div>
+                    <div class="bar" style="height:46%"></div>
+                    <div class="bar" style="height:58%"></div>
+                    <div class="bar" style="height:72%"></div>
+                    <div class="bar" style="height:88%"></div>
+                    <div class="bar" style="height:98%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="data-ribbon r1"></div>
+          <div class="data-ribbon r2"></div>
+          <div class="data-ribbon r3"></div>
+          <div class="panel profit-engine">
+            <div class="inner">
+              <div class="row"><span class="label">利润空间</span><span class="hint">看似充足</span></div>
+              <div class="profit-track" data-layout-allow-overflow><div class="profit-fill"></div><div class="pressure-face"></div><div class="profit-needle"></div></div>
+              <div class="compression-lines">
+                <svg viewBox="0 0 800 110" aria-hidden="true"><path class="blue-line profit-line" d="M8 78 C90 62 146 52 224 50 C340 48 398 34 500 30 C622 26 690 18 790 14"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="costs" class="clip scene" data-start="4.7" data-duration="5.9" data-track-index="2">
+        <div class="scene-content">
+          <div class="pill"><span class="dot"></span>成本挤压</div>
+          <div class="cost-chip chip-left-1"><div class="icon"></div><span>投流成本</span></div>
+          <div class="cost-chip chip-left-2"><div class="icon"></div><span>平台费用</span></div>
+          <div class="cost-chip chip-left-3"><div class="icon"></div><span>人工成本</span></div>
+          <div class="cost-chip chip-right-1"><div class="icon"></div><span>物流成本</span></div>
+          <div class="cost-chip chip-right-2"><div class="icon"></div><span>退货损耗</span></div>
+          <div class="panel profit-engine">
+            <div class="inner">
+              <div class="row"><span class="label">利润空间</span><span class="hint">快速变窄</span></div>
+              <div class="profit-track" data-layout-allow-overflow><div class="profit-fill"></div><div class="pressure-face"></div><div class="profit-needle"></div></div>
+              <div class="compression-lines">
+                <svg viewBox="0 0 800 110" aria-hidden="true"><path class="blue-line cost-profit-line" d="M8 44 C106 46 168 54 250 56 C358 58 436 68 540 72 C650 76 716 84 790 90"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="funnel" data-layout-ignore><div class="funnel-ring"></div><div class="funnel-core"></div></div>
+          <div class="data-dot red" style="left:160px; top:552px"></div>
+          <div class="data-dot red" style="left:884px; top:590px"></div>
+          <div class="data-dot red" style="left:232px; top:856px"></div>
+          <div class="data-dot red" style="left:820px; top:790px"></div>
+        </div>
+      </section>
+
+      <section id="pressure" class="clip scene" data-start="9.6" data-duration="5.8" data-track-index="3">
+        <div class="scene-content">
+          <div class="pill"><span class="dot"></span>真实利润</div>
+          <div class="panel pressure-board">
+            <div class="inner">
+              <div class="row"><span class="label">销售额</span><span class="hint">仍在上涨</span></div>
+              <div class="chart" style="height:224px">
+                <svg viewBox="0 0 850 210" aria-hidden="true">
+                  <path class="blue-line pressure-sales" d="M16 164 C104 146 160 126 244 120 C354 112 424 76 530 72 C652 68 720 42 834 26"/>
+                  <path class="red-line pressure-cost" d="M16 186 C114 174 186 162 282 142 C394 118 464 106 578 76 C684 50 754 48 834 38"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="panel thin-profit">
+            <div class="inner">
+              <div class="row"><span class="label">利润压缩</span><span class="hint">成本侵蚀</span></div>
+              <div class="split">
+                <div class="mini"><h3>真实利润</h3><div class="meter"><div class="meter-fill" style="width:22%"></div></div></div>
+                <div class="mini"><h3>成本侵蚀</h3><div class="meter"><div class="meter-fill red" style="width:88%"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="funnel" data-layout-ignore><div class="funnel-ring"></div><div class="funnel-core"></div></div>
+        </div>
+      </section>
+
+      <section id="ai" class="clip scene" data-start="14.3" data-duration="5.7" data-track-index="4">
+        <div class="scene-content">
+          <div class="pill"><span class="dot"></span>AI整理</div>
+          <div class="risk-stack">
+            <div class="risk">税务测算</div>
+            <div class="risk">合规风险</div>
+            <div class="risk">利润核算</div>
+          </div>
+          <div class="panel ai-field">
+            <div class="inner">
+              <div class="row"><span class="label">利润分析</span><span class="hint">归类完成</span></div>
+              <div class="ai-grid">
+                <div class="ai-card"><span>销售额</span><div style="width:88%"></div></div>
+                <div class="ai-card"><span>成本</span><div style="width:74%"></div></div>
+                <div class="ai-card"><span>税务</span><div style="width:62%"></div></div>
+              </div>
+              <div class="ai-chart">
+                <div class="scan" data-layout-allow-overflow></div>
+                <svg viewBox="0 0 850 360" aria-hidden="true">
+                  <path class="red-line ai-red" d="M18 246 C116 228 190 206 276 178 C390 142 468 136 584 104 C700 72 758 66 832 50"/>
+                  <path class="blue-line ai-blue" d="M18 278 C128 268 206 258 292 236 C410 206 482 210 596 176 C702 144 762 138 832 116"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="final-result"><span>看清真实利润</span><strong>6.8%</strong></div>
+        </div>
+      </section>
+
+      <div id="wipe1" class="clip wipe" data-layout-allow-overflow data-start="4.45" data-duration="0.9" data-track-index="8"></div>
+      <div id="wipe2" class="clip wipe" data-layout-allow-overflow data-start="9.35" data-duration="0.9" data-track-index="9"></div>
+      <div id="wipe3" class="clip wipe" data-layout-allow-overflow data-start="14.1" data-duration="0.9" data-track-index="10"></div>
+      <div class="subtitle-clear" data-layout-ignore></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+
+      gsap.set(".sales-line,.profit-line,.cost-profit-line,.pressure-sales,.pressure-cost,.ai-red,.ai-blue", {
+        strokeDasharray: 1000,
+        strokeDashoffset: 1000,
+      });
+
+      tl.to(".grid", { opacity: 0.86, duration: 10, repeat: 1, yoyo: true, ease: "sine.inOut" }, 0);
+      tl.to(".depth-ring", { scale: 1.08, rotation: 12, duration: 20, ease: "none" }, 0);
+      tl.to(".soft-stream", { x: 260, duration: 7, repeat: 2, yoyo: true, stagger: 0.4, ease: "sine.inOut" }, 0);
+
+      tl.from("#growth .pill", { opacity: 0, y: 22, duration: 0.65 }, 0.1);
+      tl.from("#growth .sales-cluster", { opacity: 0, y: 46, scale: 0.98, duration: 0.85 }, 0.24);
+      tl.from("#growth .bar", { opacity: 0.2, scaleY: 0.12, duration: 0.85, stagger: 0.05 }, 0.74);
+      tl.to(".sales-line", { strokeDashoffset: 0, duration: 1.25 }, 0.85);
+      tl.from("#growth .data-ribbon", { opacity: 0, x: -160, duration: 0.35, stagger: 0.08 }, 1.0);
+      tl.to("#growth .data-ribbon", { x: 220, duration: 3.2, stagger: 0.18, ease: "sine.inOut" }, 1.55);
+      tl.from("#growth .profit-engine", { opacity: 0, y: 44, scale: 0.98, duration: 0.85 }, 1.1);
+      tl.to(".profit-line", { strokeDashoffset: 0, duration: 1.1 }, 1.45);
+      tl.to("#growth .num", { y: -7, duration: 3.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.2);
+
+      tl.to("#wipe1", { opacity: 1, x: 1540, duration: 0.9, ease: "power2.inOut" }, 4.45);
+
+      tl.from("#costs .pill", { opacity: 0, y: 22, duration: 0.65 }, 4.78);
+      tl.from("#costs .profit-engine", { opacity: 0, y: 38, scale: 0.98, duration: 0.75 }, 4.95);
+      tl.from("#costs .cost-chip", { opacity: 0, y: 32, scale: 0.92, duration: 0.72, stagger: 0.08 }, 5.22);
+      tl.from("#costs .funnel", { opacity: 0, scale: 0.72, duration: 0.75 }, 5.78);
+      tl.to(".cost-profit-line", { strokeDashoffset: 0, duration: 1.15 }, 5.95);
+      tl.to("#costs .cost-chip", {
+        x: (i) => [104, 74, 38, -104, -74][i],
+        y: (i) => [34, -8, -82, 34, -8][i],
+        duration: 3.25,
+        stagger: 0.04,
+        ease: "power2.inOut",
+      }, 6.0);
+      tl.to("#costs .profit-fill", { scaleX: 0.38, duration: 3.25, ease: "power2.inOut" }, 6.0);
+      tl.to("#costs .pressure-face", { scaleX: 1.8, duration: 3.25, ease: "power2.inOut" }, 6.0);
+      tl.to("#costs .profit-needle", { x: -280, duration: 3.25, ease: "power2.inOut" }, 6.0);
+      tl.to("#costs .data-dot", { x: (i) => [320, -310, 220, -210][i], y: (i) => [260, 220, -20, 36][i], opacity: 0.2, duration: 3.2, stagger: 0.04, ease: "power2.inOut" }, 6.2);
+      tl.to("#costs .funnel-core", { scale: 1.3, opacity: 0.94, duration: 2.4, repeat: 1, yoyo: true, ease: "sine.inOut" }, 6.6);
+
+      tl.to("#wipe2", { opacity: 1, x: 1540, duration: 0.9, ease: "power2.inOut" }, 9.35);
+
+      tl.from("#pressure .pill", { opacity: 0, y: 22, duration: 0.65 }, 9.68);
+      tl.from("#pressure .pressure-board", { opacity: 0, y: 42, scale: 0.98, duration: 0.8 }, 9.85);
+      tl.to(".pressure-sales", { strokeDashoffset: 0, duration: 1.15 }, 10.15);
+      tl.to(".pressure-cost", { strokeDashoffset: 0, duration: 1.15 }, 10.38);
+      tl.from("#pressure .thin-profit", { opacity: 0, y: 48, scale: 0.98, duration: 0.8 }, 10.85);
+      tl.from("#pressure .meter-fill", { scaleX: 0.16, duration: 0.85, stagger: 0.12 }, 11.34);
+      tl.from("#pressure .funnel", { opacity: 0, scale: 0.78, duration: 0.75 }, 11.7);
+      tl.to("#pressure .funnel-core", { scale: 1.34, opacity: 0.96, duration: 2.3, repeat: 1, yoyo: true, ease: "sine.inOut" }, 12.0);
+      tl.to("#pressure", { scale: 1.02, duration: 4.2, ease: "sine.inOut" }, 10.7);
+
+      tl.to("#wipe3", { opacity: 1, x: 1540, duration: 0.9, ease: "power2.inOut" }, 14.1);
+
+      tl.from("#ai .pill", { opacity: 0, y: 22, duration: 0.65 }, 14.45);
+      tl.from("#ai .risk", { opacity: 0, y: 34, scale: 0.94, duration: 0.46, stagger: 0.08 }, 14.58);
+      tl.to("#ai .risk", { y: -620, scale: 0.72, opacity: 0.14, duration: 1.25, stagger: 0.06, ease: "power2.inOut" }, 15.2);
+      tl.from("#ai .ai-field", { opacity: 0, y: 44, scale: 0.98, duration: 0.9 }, 15.05);
+      tl.from("#ai .ai-card", { opacity: 0, y: 24, duration: 0.62, stagger: 0.1 }, 15.58);
+      tl.from("#ai .ai-card div", { scaleX: 0.16, duration: 0.76, stagger: 0.08 }, 15.9);
+      tl.to(".ai-red", { strokeDashoffset: 0, duration: 1.24 }, 16.2);
+      tl.to(".ai-blue", { strokeDashoffset: 0, duration: 1.24 }, 16.45);
+      tl.to("#ai .scan", { x: 920, duration: 2.25, ease: "power2.inOut" }, 16.1);
+      tl.from("#ai .final-result", { opacity: 0, y: 38, scale: 0.97, duration: 0.8 }, 17.45);
+      tl.to("#ai", { scale: 1.01, duration: 4.5, ease: "sine.inOut" }, 15.0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

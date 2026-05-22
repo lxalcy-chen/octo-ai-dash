@@ -1,22 +1,19 @@
 import {
-  LayoutDashboard,
-  FileBarChart,
-  ShieldAlert,
-  Calculator,
-  Building2,
-  Store,
-  Package,
-  TrendingUp,
-  ShoppingCart,
-  Boxes,
-  LineChart,
-  Plug,
-  Users,
-  Settings,
   Activity,
+  Boxes,
+  Building2,
+  Calculator,
   ChevronDown,
-  
   Dot,
+  LayoutDashboard,
+  LineChart,
+  Package,
+  Plug,
+  Settings,
+  ShoppingCart,
+  Store,
+  TrendingUp,
+  Users,
 } from "lucide-react";
 
 const groups = [
@@ -48,40 +45,37 @@ const groups = [
 export const SideNav = () => {
   return (
     <aside className="w-56 bg-card/80 backdrop-blur-md border-r border-border/60 flex flex-col py-3 overflow-y-auto scrollbar-thin">
-      {groups.map((g, idx) => {
-        const Icon = g.icon;
-        const isGroup = !!g.children;
+      {groups.map((group) => {
+        const Icon = group.icon;
+        const isGroup = Boolean(group.children);
+
         return (
-          <div key={g.label}>
+          <div key={group.label}>
             <button
               className={`mx-2 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all w-[calc(100%-1rem)] ${
-                g.active
+                group.active
                   ? "bg-gradient-primary text-primary-foreground font-medium shadow-glow"
                   : "text-foreground/80 hover:bg-muted/60"
               }`}
             >
               <Icon className="w-4 h-4" />
-              <span className="flex-1 text-left">{g.label}</span>
-              {isGroup && <ChevronDown className={`w-3.5 h-3.5 ${g.open ? "" : "-rotate-90"}`} />}
+              <span className="flex-1 text-left">{group.label}</span>
+              {isGroup && <ChevronDown className={`w-3.5 h-3.5 ${group.open ? "" : "-rotate-90"}`} />}
             </button>
 
-            {g.children && g.open && (
+            {group.children && group.open && (
               <div className="mt-1 mb-2 ml-6 mr-2 flex flex-col gap-0.5">
-                {g.children.map((c) => (
+                {group.children.map((child) => (
                   <button
-                    key={c.label}
+                    key={child.label}
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs transition-all ${
-                      c.active
+                      child.active
                         ? "text-primary font-semibold bg-accent"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
                     }`}
                   >
-                    {c.active ? (
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    ) : (
-                      <Dot className="w-3 h-3" />
-                    )}
-                    {c.label}
+                    {child.active ? <span className="w-1.5 h-1.5 rounded-full bg-primary" /> : <Dot className="w-3 h-3" />}
+                    {child.label}
                   </button>
                 ))}
               </div>
