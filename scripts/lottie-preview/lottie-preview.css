@@ -1,0 +1,415 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f4f7fb;
+  color: #102033;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.lottiePreviewPage {
+  width: min(1480px, calc(100vw - 40px));
+  margin: 0 auto;
+  padding: 34px 0 56px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #2372d9;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  color: #07172b;
+  font-size: 34px;
+  line-height: 1.12;
+}
+
+.summary {
+  margin: 8px 0 0;
+  color: #607087;
+  font-size: 15px;
+}
+
+.headerActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.refreshButton {
+  min-height: 40px;
+  border: 1px solid #1f6fd0;
+  border-radius: 8px;
+  background: #1f6fd0;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0 14px;
+  font-weight: 800;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    opacity 160ms ease;
+}
+
+.refreshButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #185fb8;
+}
+
+.refreshButton:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.refreshMessage {
+  max-width: 260px;
+  margin: 0;
+  color: #607087;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.commandHint {
+  flex: 0 0 auto;
+  border: 1px solid #cfe0f5;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2372d9;
+  padding: 10px 12px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  box-shadow: 0 6px 18px rgba(31, 70, 120, 0.08);
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 22px;
+  padding: 14px;
+  border: 1px solid #d9e5f4;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 30px rgba(31, 70, 120, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.toolbar input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #c9d8eb;
+  border-radius: 8px;
+  background: #f9fbfe;
+  color: #102033;
+  outline: none;
+  padding: 0 14px;
+}
+
+.toolbar input:focus {
+  border-color: #2a7be4;
+  box-shadow: 0 0 0 3px rgba(42, 123, 228, 0.14);
+}
+
+.toolbar input,
+.categoryEditor select {
+  min-width: 0;
+}
+
+.categoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.categoryTabs button,
+.buttonRow button {
+  border: 1px solid #cddbec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #28415f;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.categoryTabs button {
+  min-height: 36px;
+  padding: 0 13px;
+}
+
+.categoryTabs button:hover,
+.buttonRow button:hover {
+  transform: translateY(-1px);
+  border-color: #2a7be4;
+}
+
+.categoryTabs button.active,
+.buttonRow .primaryButton {
+  border-color: #1f6fd0;
+  background: #1f6fd0;
+  color: #ffffff;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.lottieCard {
+  overflow: hidden;
+  border: 1px solid #d8e4f2;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(31, 70, 120, 0.1);
+}
+
+.previewBox {
+  height: 230px;
+  border-bottom: 1px solid #d8e4f2;
+  background-color: #f8fbff;
+  background-image:
+    linear-gradient(45deg, #dce7f5 25%, transparent 25%),
+    linear-gradient(-45deg, #dce7f5 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #dce7f5 75%),
+    linear-gradient(-45deg, transparent 75%, #dce7f5 75%);
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+  background-size: 20px 20px;
+}
+
+.lottiePreviewCanvas {
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+}
+
+.cardBody {
+  display: flex;
+  min-height: 348px;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.titleRow h2 {
+  margin: 0;
+  color: #0c1d33;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.fileName {
+  margin: 5px 0 0;
+  color: #6f7f95;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.pathText {
+  display: block;
+  margin-top: 12px;
+  border: 1px solid #dbe6f4;
+  border-radius: 8px;
+  background: #f6f9fd;
+  color: #1f5fae;
+  padding: 9px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.categoryEditor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.categoryEditor span {
+  color: #526278;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.categoryEditor select {
+  width: 100%;
+  height: 36px;
+  border: 1px solid #c9d8eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172943;
+  padding: 0 10px;
+  outline: none;
+}
+
+.categoryEditor select:focus {
+  border-color: #2a7be4;
+  box-shadow: 0 0 0 3px rgba(42, 123, 228, 0.14);
+}
+
+.categoryEditor em {
+  color: #607087;
+  font-size: 12px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+}
+
+.metricGrid div {
+  border: 1px solid #e1eaf5;
+  border-radius: 8px;
+  background: #fbfdff;
+  padding: 9px 10px;
+}
+
+.metricGrid dt {
+  margin: 0 0 3px;
+  color: #74849a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.metricGrid dd {
+  margin: 0;
+  color: #172943;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tagRow {
+  display: flex;
+  min-height: 28px;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tagRow span {
+  border-radius: 999px;
+  background: #e8f2ff;
+  color: #1c63b7;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tagRow .categoryTag {
+  background: #eff6e8;
+  color: #3c741d;
+}
+
+.noteText {
+  min-height: 42px;
+  margin: 10px 0 0;
+  color: #526278;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.noteText.empty {
+  color: #9aa7b8;
+}
+
+.buttonRow {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.buttonRow button {
+  min-height: 40px;
+  padding: 0 10px;
+  font-weight: 800;
+}
+
+.emptyState {
+  border: 1px dashed #b8cbe4;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 50px 24px;
+  text-align: center;
+}
+
+.emptyState h2 {
+  margin: 0 0 8px;
+}
+
+.emptyState p {
+  margin: 0;
+  color: #607087;
+}
+
+@media (max-width: 820px) {
+  .lottiePreviewPage {
+    width: min(100vw - 24px, 1480px);
+    padding-top: 22px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .headerActions {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .refreshMessage {
+    max-width: none;
+    text-align: left;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}

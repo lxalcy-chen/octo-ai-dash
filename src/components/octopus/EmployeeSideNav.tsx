@@ -9,52 +9,58 @@ const items = [
   { icon: FileBarChart, label: "报表中心" },
 ];
 
-const storePlatforms = ["淘宝", "京东", "抖音", "拼多多"];
+const storePlatforms = [
+  { label: "淘宝", logo: "/pingtai/taobao.png" },
+  { label: "京东", logo: "/pingtai/jd.png" },
+  { label: "抖音", logo: "/pingtai/douyin.png" },
+  { label: "拼多多", logo: "/pingtai/pdd.png" },
+];
 
 export const EmployeeSideNav = () => {
   const [storeExpanded, setStoreExpanded] = useState(true);
 
   return (
-    <aside className="w-56 bg-card/80 backdrop-blur-md border-r border-border/60 flex flex-col py-3 overflow-y-auto scrollbar-thin">
-      <button className="mx-3 mb-3 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow hover:opacity-95 transition-opacity">
-        <Plus className="w-4 h-4" />
+    <aside className="employee-side-nav flex w-60 flex-col overflow-y-auto border-r border-blue-100/80 bg-blue-50/72 py-3 shadow-[10px_0_32px_rgba(38,100,190,0.04)] scrollbar-thin">
+      <button className="side-create-idle mx-3 mb-3 flex items-center justify-center gap-2 rounded-2xl border border-blue-200/55 bg-blue-500/90 py-2.5 text-sm font-bold text-white shadow-[0_14px_30px_-22px_rgba(37,99,235,0.85)] transition hover:bg-blue-500">
+        <Plus className="h-4 w-4" />
         新建智能体
       </button>
 
-      <button className="mx-2 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all bg-accent text-primary font-semibold">
-        <Bot className="w-4 h-4" />
+      <button className="side-active-idle relative mx-2 flex items-center gap-2.5 rounded-2xl border border-blue-200/55 bg-white/76 px-3 py-2.5 text-sm font-bold text-primary shadow-soft transition-all">
+        <span className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gradient-primary shadow-[0_0_14px_rgba(47,124,255,0.42)]" />
+        <Bot className="h-4 w-4" />
         <span className="flex-1 text-left">智能体</span>
       </button>
 
       <div className="mx-2">
         <button
           type="button"
-          className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-foreground/80 hover:bg-muted/60 transition-all"
+          className="flex w-full items-center gap-2.5 rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-600 transition-all hover:-translate-y-0.5 hover:bg-blue-50/90 hover:text-primary"
           onClick={() => setStoreExpanded((current) => !current)}
           aria-expanded={storeExpanded}
         >
-          <Store className="w-4 h-4" />
+          <Store className="h-4 w-4" />
           <span className="flex-1 text-left">店铺管理</span>
-          <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform ${storeExpanded ? "rotate-180" : ""}`} />
+          <ChevronDown className={`h-3.5 w-3.5 text-slate-600 transition-transform ${storeExpanded ? "rotate-180" : ""}`} />
         </button>
 
         {storeExpanded && (
-          <div className="ml-6 mt-1 mb-1 space-y-1 border-l border-border/70 pl-2">
+          <div className="mb-1 ml-6 mt-1 space-y-1 border-l border-blue-100/80 pl-2">
             {storePlatforms.map((platform) => (
               <button
-                key={platform}
+                key={platform.label}
                 type="button"
-                className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-muted-foreground hover:bg-accent/60 hover:text-primary transition-colors"
+                className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-600 transition-all hover:-translate-y-0.5 hover:bg-blue-50/90 hover:text-primary"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary/60" />
-                <span className="flex-1 text-left">{platform}</span>
+                <img src={platform.logo} alt={`${platform.label} LOGO`} className="h-4 w-4 shrink-0 rounded-full object-contain opacity-85 saturate-75 contrast-110" />
+                <span className="flex-1 text-left">{platform.label}</span>
               </button>
             ))}
             <button
               type="button"
-              className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-primary bg-primary/5 hover:bg-primary/10 transition-colors"
+              className="flex w-full items-center gap-2 rounded-xl bg-primary/5 px-2.5 py-2 text-xs font-semibold text-primary/70 transition-colors hover:bg-primary/10"
             >
-              <Plus className="w-3 h-3" />
+              <Plus className="h-3 w-3" />
               <span className="flex-1 text-left">店铺管理</span>
             </button>
           </div>
@@ -66,22 +72,22 @@ export const EmployeeSideNav = () => {
         return (
           <button
             key={item.label}
-            className="mx-2 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all text-foreground/80 hover:bg-muted/60"
+            className="mx-2 flex items-center gap-2.5 rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-600 transition-all hover:-translate-y-0.5 hover:bg-blue-50/90 hover:text-primary"
           >
-            <Icon className="w-4 h-4" />
+            <Icon className="h-4 w-4" />
             <span className="flex-1 text-left">{item.label}</span>
           </button>
         );
       })}
 
-      <div className="mt-auto mx-3 p-3 rounded-xl bg-gradient-to-br from-accent/60 to-accent/20 border border-primary/20">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-primary mb-1">
-          <Sparkles className="w-3 h-3" />
+      <div className="mx-3 mt-auto block cursor-default rounded-2xl border border-blue-100/70 bg-white/64 p-3 text-left shadow-soft">
+        <div className="mb-1 flex items-center gap-1.5 text-xs font-bold text-primary">
+          <Sparkles className="h-3 w-3" />
           本月任务额度
         </div>
-        <div className="text-xs text-muted-foreground mb-2">已用 1,284 / 3,000</div>
-        <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-          <div className="h-full bg-gradient-primary" style={{ width: "42%" }} />
+        <div className="mb-2 text-xs font-bold text-slate-600">已用 1,284 / 3,000</div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-blue-50">
+          <div className="quota-shimmer h-full bg-gradient-primary" style={{ width: "42%" }} />
         </div>
       </div>
     </aside>

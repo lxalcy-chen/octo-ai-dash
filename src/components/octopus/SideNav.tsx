@@ -15,20 +15,21 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+import { NavLink, useLocation } from "react-router-dom";
 
 const groups = [
   {
     icon: LayoutDashboard,
     label: "AI 驾驶舱",
-    active: true,
+    to: "/ai-brain",
     open: true,
     children: [
-      { label: "AI全域经营总览", active: true },
+      { label: "AI全域经营总览", to: "/ai-brain" },
       { label: "AI经营报表" },
       { label: "AI风险监控" },
     ],
   },
-  { icon: Calculator, label: "AI 财税中心" },
+  { icon: Calculator, label: "AI 财税中心", to: "/ai-finance" },
   { icon: Building2, label: "AI 公司管理" },
   { icon: Store, label: "AI 店铺管理" },
   { icon: Package, label: "AI 商品管理" },
@@ -43,40 +44,51 @@ const groups = [
 ];
 
 export const SideNav = () => {
+  const { pathname } = useLocation();
+
   return (
-    <aside className="w-56 bg-card/80 backdrop-blur-md border-r border-border/60 flex flex-col py-3 overflow-y-auto scrollbar-thin">
+    <aside className="standard-side-nav w-56 bg-card/92 border-r border-border/70 flex flex-col py-3 overflow-y-auto scrollbar-thin">
       {groups.map((group) => {
         const Icon = group.icon;
         const isGroup = Boolean(group.children);
+        const isActive = Boolean(group.to && pathname.startsWith(group.to));
+        const buttonClass = `mx-2 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all w-[calc(100%-1rem)] ${
+          isActive
+            ? "bg-gradient-primary text-primary-foreground font-medium shadow-glow"
+            : "text-slate-700 font-semibold hover:bg-muted/70"
+        }`;
 
         return (
           <div key={group.label}>
-            <button
-              className={`mx-2 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all w-[calc(100%-1rem)] ${
-                group.active
-                  ? "bg-gradient-primary text-primary-foreground font-medium shadow-glow"
-                  : "text-foreground/80 hover:bg-muted/60"
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              <span className="flex-1 text-left">{group.label}</span>
-              {isGroup && <ChevronDown className={`w-3.5 h-3.5 ${group.open ? "" : "-rotate-90"}`} />}
-            </button>
+            {group.to ? (
+              <NavLink to={group.to} className={buttonClass}>
+                <Icon className="w-4 h-4" />
+                <span className="flex-1 text-left">{group.label}</span>
+                {isGroup && <ChevronDown className={`w-3.5 h-3.5 ${group.open ? "" : "-rotate-90"}`} />}
+              </NavLink>
+            ) : (
+              <button className={buttonClass}>
+                <Icon className="w-4 h-4" />
+                <span className="flex-1 text-left">{group.label}</span>
+                {isGroup && <ChevronDown className={`w-3.5 h-3.5 ${group.open ? "" : "-rotate-90"}`} />}
+              </button>
+            )}
 
             {group.children && group.open && (
               <div className="mt-1 mb-2 ml-6 mr-2 flex flex-col gap-0.5">
                 {group.children.map((child) => (
-                  <button
+                  <NavLink
+                    to={child.to ?? group.to ?? "#"}
                     key={child.label}
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs transition-all ${
-                      child.active
+                      child.to && pathname.startsWith(child.to)
                         ? "text-primary font-semibold bg-accent"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                        : "text-slate-600 font-semibold hover:text-foreground hover:bg-muted/50"
                     }`}
                   >
-                    {child.active ? <span className="w-1.5 h-1.5 rounded-full bg-primary" /> : <Dot className="w-3 h-3" />}
+                    {child.to && pathname.startsWith(child.to) ? <span className="w-1.5 h-1.5 rounded-full bg-primary" /> : <Dot className="w-3 h-3" />}
                     {child.label}
-                  </button>
+                  </NavLink>
                 ))}
               </div>
             )}

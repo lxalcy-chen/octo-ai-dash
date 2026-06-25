@@ -1,0 +1,1676 @@
+{
+  "source": "dev-server",
+  "url": "http://127.0.0.1:8080/ai-employee",
+  "viewport": {
+    "width": 2048,
+    "height": 980
+  },
+  "totalMs": 70500,
+  "operations": [
+    {
+      "tMs": 1713,
+      "type": "open",
+      "label": "dashboard overview"
+    },
+    {
+      "tMs": 13055,
+      "type": "move",
+      "x": 532.3359375,
+      "y": 607.75,
+      "label": "move to business main metrics card"
+    },
+    {
+      "tMs": 13515,
+      "type": "click",
+      "x": 532.3359375,
+      "y": 607.75,
+      "label": "open business detail"
+    },
+    {
+      "tMs": 16941,
+      "type": "move",
+      "x": 990,
+      "y": 523.9921875,
+      "label": "detail panel visible"
+    },
+    {
+      "tMs": 16945,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.05333333333333333,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 16992,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.37333333333333335,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17040,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.0133333333333339,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17088,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.973333333333333,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17135,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 3.253333333333333,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17183,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 4.853333333333336,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17229,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 6.7733333333333325,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17274,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 9.013333333333332,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17320,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 11.573333333333334,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17366,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 14.453333333333331,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17416,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 17.653333333333315,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17462,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 21.173333333333375,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17509,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 25.013333333333332,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17556,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 29.173333333333325,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17604,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 33.65333333333332,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17655,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 33.653333333333336,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17698,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 29.173333333333325,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17746,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 25.013333333333332,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17793,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 21.173333333333314,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17840,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 17.653333333333357,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17888,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 14.453333333333296,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17935,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 11.573333333333373,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 17981,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 9.01333333333335,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18028,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 6.773333333333302,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18078,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 4.853333333333354,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18124,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 3.2533333333333436,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18171,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.9733333333333114,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18218,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.0133333333333372,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18265,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.37333333333334107,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18313,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.05333333333332302,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18357,
+      "type": "scroll",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 360,
+      "label": "business detail scroll to data table"
+    },
+    {
+      "tMs": 18893,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.10752000000000002,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 18941,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.7526400000000001,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 18988,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.04288,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19034,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 3.9782400000000013,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19081,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 6.558720000000002,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19131,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 9.784319999999996,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19176,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 13.655040000000012,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19223,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 18.17088,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19271,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 23.331839999999985,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19318,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 29.137920000000033,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19365,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 35.589119999999966,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19412,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 42.68544,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19460,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 48.41088000000006,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19502,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 42.68543999999998,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19553,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 35.589119999999966,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19600,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 29.137919999999998,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19648,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 23.33184000000002,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19694,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 18.170879999999986,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19743,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 13.655039999999994,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19788,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 9.784319999999994,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19835,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 6.558720000000031,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19882,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 3.9782399999999685,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19930,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.0428799999999914,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 19978,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.7526400000000066,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 20025,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.10752000000001427,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 20068,
+      "type": "scroll",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 420,
+      "label": "business detail scroll to result"
+    },
+    {
+      "tMs": 20577,
+      "type": "keyboard",
+      "key": "Escape",
+      "label": "close business detail"
+    },
+    {
+      "tMs": 22540,
+      "type": "move",
+      "x": 1361.8125,
+      "y": 607.75,
+      "label": "move to real profit card"
+    },
+    {
+      "tMs": 22941,
+      "type": "click",
+      "x": 1361.8125,
+      "y": 607.75,
+      "label": "open real profit detail"
+    },
+    {
+      "tMs": 26350,
+      "type": "move",
+      "x": 990,
+      "y": 523.9921875,
+      "label": "profit detail panel visible"
+    },
+    {
+      "tMs": 26354,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.04786153546484125,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26401,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.3350307482538888,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26448,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.9093691738319837,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26494,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.7708768121991265,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26542,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.9195536633553165,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26590,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 4.355399727300553,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26637,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 6.07841500403484,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26685,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 8.088599493558172,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26732,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 10.385953195870538,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26780,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 12.970476110971994,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26826,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 15.842168238862445,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26873,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 19.001029579541985,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26922,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 22.44706013301053,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 26968,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 26.180259899268183,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27015,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 30.200628878314795,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27063,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 34.508167070150584,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27111,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 37.91830147202044,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27158,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 34.50816707015051,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27206,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 30.20062887831489,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27254,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 26.180259899268172,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27301,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 22.447060133010496,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27347,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 19.001029579542006,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27395,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 15.84216823886247,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27442,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 12.970476110971976,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27489,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 10.385953195870526,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27536,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 8.088599493558169,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27583,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 6.0784150040348575,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27634,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 4.355399727300542,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27678,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.9195536633553187,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27724,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.7708768121991403,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27772,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.9093691738319587,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27821,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.3350307482539172,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27867,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.047861535464824856,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 27911,
+      "type": "scroll",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 430,
+      "label": "profit detail scroll to accounting rows"
+    },
+    {
+      "tMs": 30386,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.045196092724887,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30431,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.316372649074209,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30478,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.8587257617728532,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30525,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.6722554308208188,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30572,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.7569616562181065,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30623,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 4.112844437964719,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30666,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 5.739903776060649,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30714,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 7.638139670505902,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30762,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 9.807552121300478,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30808,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 12.248141128444374,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30856,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 14.959906691937622,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30903,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 17.942848811780127,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30950,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 21.196967487972017,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 30995,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 24.722262720513168,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31044,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 28.518734509403735,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31091,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 32.58638285464348,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31138,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 36.925207756232744,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31187,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 41.53520921417108,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31238,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 46.416387228459016,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31296,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 46.41638722845891,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31343,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 41.535209214171324,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31390,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 36.92520775623261,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31438,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 32.586382854643446,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31484,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 28.518734509403703,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31534,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 24.722262720513307,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31582,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 21.196967487971914,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31629,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 17.942848811780145,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31674,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 14.959906691937588,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31722,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 12.248141128444448,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31770,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 9.80755212130045,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31816,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 7.638139670505937,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31864,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 5.739903776060635,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31910,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 4.112844437964682,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 31957,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.7569616562181465,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 32005,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.6722554308208215,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 32052,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.858725761772845,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 32100,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.3163726490742169,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 32147,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.045196092724868464,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 32191,
+      "type": "scroll",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 620,
+      "label": "scroll to platform fee rules"
+    },
+    {
+      "tMs": 34988,
+      "type": "move",
+      "x": 990,
+      "y": -85.53125,
+      "label": "highlight 淘宝 fee rule"
+    },
+    {
+      "tMs": 37090,
+      "type": "move",
+      "x": 990,
+      "y": 1.96875,
+      "label": "highlight 抖音 fee rule"
+    },
+    {
+      "tMs": 39305,
+      "type": "move",
+      "x": 990,
+      "y": 89.46875,
+      "label": "highlight 拼多多 fee rule"
+    },
+    {
+      "tMs": 41398,
+      "type": "move",
+      "x": 990,
+      "y": 176.96875,
+      "label": "highlight 京东 fee rule"
+    },
+    {
+      "tMs": 42350,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.06814814814814815,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42392,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.47703703703703704,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42440,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.2948148148148153,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42487,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.521481481481481,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42534,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 4.157037037037036,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42585,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 6.201481481481485,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42629,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 8.654814814814813,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42675,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 11.517037037037035,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42723,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 14.788148148148148,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42770,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 18.468148148148146,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42817,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 22.557037037037016,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42865,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 27.05481481481487,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42912,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 31.961481481481478,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 42960,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 37.277037037037026,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43007,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 43.00148148148146,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43054,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 43.00148148148149,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43101,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 37.277037037037026,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43149,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 31.961481481481478,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43197,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 27.05481481481479,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43243,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 22.557037037037066,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43291,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 18.4681481481481,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43338,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 14.7881481481482,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43384,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 11.517037037037056,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43437,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 8.654814814814776,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43496,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 6.201481481481508,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43544,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 4.15703703703705,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43589,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.5214814814814535,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43637,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.2948148148148197,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43686,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.4770370370370469,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43733,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.06814814814813497,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 43775,
+      "type": "scroll",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 460,
+      "label": "scroll to recalculate result"
+    },
+    {
+      "tMs": 47748,
+      "type": "move",
+      "x": 990,
+      "y": 405.21875,
+      "label": "recalculate result"
+    },
+    {
+      "tMs": 49312,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.05787906614352896,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49370,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.4051534630047027,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49417,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.09970225672705,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49462,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.1415254473105714,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49512,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 3.5306230347552665,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49560,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 5.2669950190611345,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49608,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 7.350641400228178,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49654,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 9.781562178256396,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49697,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 12.559757353145768,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49748,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 15.685226924896364,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49795,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 19.157970893508075,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49842,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 22.977989258981005,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49890,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 27.14528202131506,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49932,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 31.65984918051036,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 49984,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 36.52169073656673,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50031,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 41.730806689484425,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50078,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 45.854690152210765,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50126,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 41.73080668948434,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50167,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 36.521690736566846,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50221,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 31.659849180510346,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50267,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 27.14528202131502,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50315,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 22.977989258981033,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50362,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 19.157970893508104,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50409,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 15.685226924896343,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50455,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 12.559757353145752,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50503,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 9.78156217825639,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50551,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 7.3506414002281995,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50599,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 5.26699501906112,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50646,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 3.530623034755269,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50693,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 2.1415254473105882,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50740,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 1.0997022567270198,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50786,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.4051534630047371,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50833,
+      "type": "scroll-step",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 0.05787906614350913,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 50872,
+      "type": "scroll",
+      "selector": "[data-demo-detail-scroll]",
+      "deltaY": 520,
+      "label": "scroll to fee trace"
+    },
+    {
+      "tMs": 53777,
+      "type": "move",
+      "x": 990,
+      "y": 231.71875,
+      "label": "trace 运费险 8万"
+    },
+    {
+      "tMs": 56170,
+      "type": "move",
+      "x": 990,
+      "y": 288.46875,
+      "label": "trace 达人佣金 12万"
+    },
+    {
+      "tMs": 58571,
+      "type": "move",
+      "x": 990,
+      "y": 345.21875,
+      "label": "trace 最低利润率店铺"
+    },
+    {
+      "tMs": 61129,
+      "type": "move",
+      "x": 990,
+      "y": 401.96875,
+      "label": "trace 吃掉利润的 SKU"
+    },
+    {
+      "tMs": 61450,
+      "type": "keyboard",
+      "key": "Escape",
+      "label": "close profit detail"
+    },
+    {
+      "tMs": 63264,
+      "type": "move",
+      "x": 1819.75,
+      "y": 524,
+      "label": "move to ai workbench"
+    },
+    {
+      "tMs": 64081,
+      "type": "move",
+      "x": 1797.4375,
+      "y": 888.25,
+      "label": "move to ai input"
+    },
+    {
+      "tMs": 64176,
+      "type": "click",
+      "x": 1797.4375,
+      "y": 888.25,
+      "label": "focus ai input"
+    },
+    {
+      "tMs": 64366,
+      "type": "input-start",
+      "text": "8个店铺哪个利润率最低？"
+    },
+    {
+      "tMs": 65543,
+      "type": "click",
+      "x": 1981,
+      "y": 888.25,
+      "label": "send question 1"
+    },
+    {
+      "tMs": 68038,
+      "type": "input-start",
+      "text": "抖音达人佣金占总利润的百分之几？"
+    },
+    {
+      "tMs": 69273,
+      "type": "click",
+      "x": 1981,
+      "y": 888.25,
+      "label": "send question 2"
+    }
+  ],
+  "focusRanges": [
+    {
+      "id": "businessCardRect",
+      "startMs": 11566,
+      "endMs": 14200
+    },
+    {
+      "id": "revenueDetailRect",
+      "startMs": 14200,
+      "endMs": 19066
+    },
+    {
+      "id": "realProfitCardRect",
+      "startMs": 19066,
+      "endMs": 21600
+    },
+    {
+      "id": "profitDetailRect",
+      "startMs": 21600,
+      "endMs": 61433
+    },
+    {
+      "id": "aiPanelRect",
+      "startMs": 61433,
+      "endMs": 69866
+    }
+  ],
+  "rects": {
+    "mainContentRect": {
+      "x": 263.5,
+      "y": 68,
+      "width": 1332.5,
+      "height": 912,
+      "selector": "main"
+    },
+    "businessCardRect": {
+      "x": 339.75,
+      "y": 480.25,
+      "width": 385.171875,
+      "height": 255,
+      "selector": "[data-demo-card='business-main-metrics']"
+    },
+    "realProfitCardRect": {
+      "x": 1203.890625,
+      "y": 480.25,
+      "width": 315.84375,
+      "height": 255,
+      "selector": "[data-demo-card='real-profit-card']"
+    },
+    "aiPanelRect": {
+      "x": 1609.75,
+      "y": 80.75,
+      "width": 420,
+      "height": 886.5,
+      "selector": ".ai-workbench-v2"
+    },
+    "aiInputRect": {
+      "x": 1679.75,
+      "y": 869.125,
+      "width": 235.375,
+      "height": 38.25,
+      "selector": "[data-demo-input='ai-question']"
+    },
+    "revenueDetailRect": {
+      "x": 370,
+      "y": 102.59375,
+      "width": 1240,
+      "height": 842.796875,
+      "selector": "[data-demo-detail='revenue']"
+    },
+    "unifiedBusinessSummaryRect": {
+      "x": 396.5,
+      "y": 263.34375,
+      "width": 1187,
+      "height": 271.25,
+      "selector": "[data-demo-section='unified-business-summary']"
+    },
+    "unifiedDataTableRect": {
+      "x": 396.5,
+      "y": 551.59375,
+      "width": 1187,
+      "height": 407,
+      "selector": "[data-demo-section='unified-data-table']"
+    },
+    "unifiedResultRect": {
+      "x": 396.5,
+      "y": 615.59375,
+      "width": 1187,
+      "height": 232.25,
+      "selector": "[data-demo-section='unified-result']"
+    },
+    "profitDetailRect": {
+      "x": 370,
+      "y": 102.59375,
+      "width": 1240,
+      "height": 842.796875,
+      "selector": "[data-demo-detail='profit']"
+    },
+    "accountingAlignmentRect": {
+      "x": 396.5,
+      "y": 263.34375,
+      "width": 1187,
+      "height": 506.25,
+      "selector": "[data-demo-section='accounting-alignment']"
+    },
+    "platformFeeRulesRect": {
+      "x": 396.5,
+      "y": 358.59375,
+      "width": 1187,
+      "height": 506.25,
+      "selector": "[data-demo-section='platform-fee-rules']"
+    },
+    "recalculateResultRect": {
+      "x": 396.5,
+      "y": 257.84375,
+      "width": 1187,
+      "height": 294.75,
+      "selector": "[data-demo-section='recalculate-result']"
+    },
+    "feeTraceRect": {
+      "x": 396.5,
+      "y": 109.59375,
+      "width": 1187,
+      "height": 445.25,
+      "selector": "[data-demo-section='fee-trace']"
+    }
+  },
+  "pageSize": {
+    "innerWidth": 2048,
+    "innerHeight": 980,
+    "bodyWidth": 2048,
+    "bodyHeight": 980
+  }
+}

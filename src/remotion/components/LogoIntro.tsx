@@ -19,7 +19,7 @@ export const BrandMark = ({ size = 58 }: { size?: number }) => (
       overflow: "hidden",
     }}
   >
-    <Img src={staticFile("octopus-agent-logo.jpg")} style={{ width: size * 0.82, height: size * 0.82, objectFit: "cover", borderRadius: size * 0.2 }} />
+    <Img src={staticFile("logo.png")} style={{ width: size * 0.82, height: size * 0.82, objectFit: "contain", borderRadius: size * 0.2 }} />
   </div>
 );
 

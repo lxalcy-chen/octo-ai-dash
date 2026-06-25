@@ -288,7 +288,7 @@ export const OctopusCardFlythrough = ({ title }: OctopusCardFlythroughProps) => 
 const TopChrome = () => (
   <div style={styles.topChrome}>
     <div style={styles.logoMark}>
-      <Img src={staticFile("octopus-agent-logo.jpg")} style={styles.logoMini} />
+      <Img src={staticFile("logo.png")} style={styles.logoMini} />
     </div>
     <div style={styles.navCluster}>
       <span>AI Digital Employee</span>
@@ -444,7 +444,7 @@ const LogoFinale = ({
           boxShadow: `0 0 ${36 + glow * 90}px rgba(56, 189, 248, ${0.22 + glow * 0.34}), 0 ${30 + glow * 40}px ${90 + glow * 110}px -52px rgba(37, 99, 235, 0.86)`,
         }}
       >
-        <Img src={staticFile("octopus-agent-logo.jpg")} style={styles.logoImage} />
+        <Img src={staticFile("logo.png")} style={styles.logoImage} />
       </div>
       <div style={{ ...styles.logoTitle, opacity: interpolate(frame, [230, 270], [0, 1], clamp), transform: `translate(-50%, ${textRise}px)` }}>
         <strong style={styles.logoTitleSub}>电商AI合伙人</strong>

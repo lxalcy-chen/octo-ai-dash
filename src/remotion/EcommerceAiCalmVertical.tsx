@@ -17,10 +17,8 @@ import {
 } from "lucide-react";
 import {
   AbsoluteFill,
-  Audio,
   Easing,
   interpolate,
-  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -97,7 +95,6 @@ export const EcommerceAiCalmVertical = () => {
 
   return (
     <AbsoluteFill style={stageStyle}>
-      <Audio src={staticFile("ai-work-pressure.wav")} volume={0.82} />
       <BackgroundField frame={frame} intensity={intensity} calm={calm} />
       <div
         style={{

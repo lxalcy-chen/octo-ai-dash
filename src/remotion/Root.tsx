@@ -7,14 +7,127 @@ import { CinematicAiGenesis } from "./CinematicAiGenesis";
 import { CinematicAutonomousWorkflow } from "./CinematicAutonomousWorkflow";
 import { CinematicMultiAgentCollaboration } from "./CinematicMultiAgentCollaboration";
 import { EcommerceAiCalmVertical } from "./EcommerceAiCalmVertical";
+import { EcommerceMorningAiAssistant } from "./EcommerceMorningAiAssistant";
 import { EcommerceAgentMatrixVertical } from "./EcommerceAgentMatrixVertical";
 import { EcommerceProfitAiVertical } from "./EcommerceProfitAiVertical";
+import { OctopusOfficialBrandOpening } from "./OctopusOfficialBrandOpening";
 import { OctopusCardFlythrough } from "./OctopusCardFlythrough";
 import { OctopusDashboardVideo } from "./compositions/OctopusDashboardVideo";
+import { AiQaDashboardExplainer } from "./AiQaDashboardExplainer";
+import { FinalBrandScene } from "./FinalBrandScene";
+import { EcommerceProfitScreenDemoVertical } from "./EcommerceProfitScreenDemoVertical";
+import { BACKEND_SRT_DEMO_FRAMES, EcommerceBackendSrtDemo } from "./EcommerceBackendSrtDemo";
+import {
+  PLATFORM_PROFIT_EXPLAINER_FRAMES,
+  PlatformProfitExplainerVertical,
+} from "./PlatformProfitExplainerVertical";
+import {
+  CURRENT_BACKEND_COMPOSITE_FRAMES,
+  CurrentBackendCompositeVertical,
+} from "./CurrentBackendCompositeVertical";
+import {
+  CURRENT_BACKEND_VIDEO_FRAMES,
+  CurrentBackendComposite,
+} from "./CurrentBackendComposite";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="CurrentBackendCompositeVideo69s"
+        component={CurrentBackendComposite}
+        durationInFrames={CURRENT_BACKEND_VIDEO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="DebugBackendCamera"
+        component={CurrentBackendComposite}
+        durationInFrames={CURRENT_BACKEND_VIDEO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ debug: true }}
+      />
+      <Composition
+        id="CurrentBackendCompositeVertical69s"
+        component={CurrentBackendCompositeVertical}
+        durationInFrames={CURRENT_BACKEND_COMPOSITE_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PlatformProfitExplainerVertical36s"
+        component={PlatformProfitExplainerVertical}
+        durationInFrames={PLATFORM_PROFIT_EXPLAINER_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="EcommerceBackendSrtDemo67s"
+        component={EcommerceBackendSrtDemo}
+        durationInFrames={BACKEND_SRT_DEMO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="EcommerceProfitScreenDemoVertical65s"
+        component={EcommerceProfitScreenDemoVertical}
+        durationInFrames={1950}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FinalBazhuayuAgentBrandBg40s"
+        component={FinalBrandScene}
+        durationInFrames={1200}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          backgroundMode: "blueWhite",
+        }}
+      />
+      <Composition
+        id="FinalBazhuayuAgentBrandGreen40s"
+        component={FinalBrandScene}
+        durationInFrames={1200}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          backgroundMode: "greenScreen",
+        }}
+      />
+      <Composition
+        id="AiQaDashboardExplainer30s"
+        component={AiQaDashboardExplainer}
+        durationInFrames={900}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="OctopusOfficialBrandOpening22s"
+        component={OctopusOfficialBrandOpening}
+        durationInFrames={660}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="EcommerceMorningAiAssistant15s"
+        component={EcommerceMorningAiAssistant}
+        durationInFrames={450}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="EcommerceAgentMatrixVertical15s"
         component={EcommerceAgentMatrixVertical}

@@ -1,0 +1,212 @@
+{
+  "source": "dev-server",
+  "url": "http://127.0.0.1:8080/ai-employee",
+  "viewport": {
+    "width": 2048,
+    "height": 980
+  },
+  "pageSize": {
+    "innerWidth": 2048,
+    "innerHeight": 980,
+    "bodyWidth": 2048,
+    "bodyHeight": 980
+  },
+  "captures": {
+    "full": {
+      "x": 0,
+      "y": 0,
+      "width": 2048,
+      "height": 980
+    },
+    "main": {
+      "x": 243.5,
+      "y": 60,
+      "width": 1372.5,
+      "height": 900
+    },
+    "profit": {
+      "x": 718.25,
+      "y": 392.25,
+      "width": 760,
+      "height": 500
+    },
+    "ai": {
+      "x": 1595.75,
+      "y": 66.75,
+      "width": 448,
+      "height": 913.25
+    },
+    "detail": {
+      "x": 1604,
+      "y": 922,
+      "width": 444,
+      "height": 58
+    },
+    "aiTyped1": {
+      "x": 1595.75,
+      "y": 66.75,
+      "width": 448,
+      "height": 913.25
+    },
+    "aiTyped2": {
+      "x": 1595.75,
+      "y": 66.75,
+      "width": 448,
+      "height": 913.25
+    },
+    "input": {
+      "x": 1627.75,
+      "y": 817.125,
+      "width": 339.375,
+      "height": 142.25
+    }
+  },
+  "mainContentRect": {
+    "x": 263.5,
+    "y": 68,
+    "width": 1332.5,
+    "height": 912,
+    "selector": "main",
+    "fallback": false
+  },
+  "aiInsightRect": {
+    "x": 1609.75,
+    "y": 80.75,
+    "width": 420,
+    "height": 886.5,
+    "selector": ".ai-workbench-v2",
+    "fallback": false
+  },
+  "profitMetricRect": {
+    "x": 1238.25,
+    "y": 752.25,
+    "width": 281.5,
+    "height": 132,
+    "selector": ".small-kpi-v2:has-text('真实利润')",
+    "fallback": false
+  },
+  "detailButtonRect": {
+    "x": 1086.890625,
+    "y": 296,
+    "width": 131.109375,
+    "height": 45.25,
+    "selector": "button:has-text('查看详情')",
+    "fallback": false
+  },
+  "aiInputRect": {
+    "x": 1679.75,
+    "y": 869.125,
+    "width": 235.375,
+    "height": 38.25,
+    "selector": "input[placeholder*='向小八']",
+    "fallback": false
+  },
+  "feeOrRiskCardRects": [
+    {
+      "x": 339.75,
+      "y": 752.25,
+      "width": 281.5,
+      "height": 132,
+      "selector": "dash-load-stagger glass-card-v2 small-kpi-v2 flex cursor-pointer flex-col transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-32px_rgba(31,94,180,0.5)] active:scale-[0.997]"
+    },
+    {
+      "x": 639.25,
+      "y": 752.25,
+      "width": 281.5,
+      "height": 132,
+      "selector": "dash-load-stagger glass-card-v2 small-kpi-v2 flex cursor-pointer flex-col transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-32px_rgba(31,94,180,0.5)] active:scale-[0.997]"
+    },
+    {
+      "x": 938.75,
+      "y": 752.25,
+      "width": 281.5,
+      "height": 132,
+      "selector": "dash-load-stagger glass-card-v2 small-kpi-v2 flex cursor-pointer flex-col transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-32px_rgba(31,94,180,0.5)] active:scale-[0.997]"
+    },
+    {
+      "x": 1238.25,
+      "y": 752.25,
+      "width": 281.5,
+      "height": 132,
+      "selector": "dash-load-stagger glass-card-v2 small-kpi-v2 flex cursor-pointer flex-col transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-32px_rgba(31,94,180,0.5)] active:scale-[0.997]"
+    },
+    {
+      "x": 1632,
+      "y": 279.375,
+      "width": 371.25,
+      "height": 223,
+      "selector": "ai-task-card ai-task-card-primary rounded-[22px] border border-white/64 bg-white/[0.94] p-3.5 shadow-[0_18px_42px_-28px_rgba(6,45,130,0.68)] backdrop-blur-2xl"
+    },
+    {
+      "x": 1632,
+      "y": 515.125,
+      "width": 371.25,
+      "height": 88.375,
+      "selector": "ai-task-card side-suggestion-idle flex w-full items-center gap-3 rounded-[18px] border border-white/48 bg-white/[0.84] px-3.5 py-2.5 text-left shadow-[0_12px_30px_rgba(20,95,180,0.10)] backdrop-blur-xl"
+    },
+    {
+      "x": 1632,
+      "y": 614.125,
+      "width": 371.25,
+      "height": 88.375,
+      "selector": "ai-task-card side-suggestion-idle flex w-full items-center gap-3 rounded-[18px] border border-white/48 bg-white/[0.84] px-3.5 py-2.5 text-left shadow-[0_12px_30px_rgba(20,95,180,0.10)] backdrop-blur-xl"
+    }
+  ],
+  "fallbackNotes": [],
+  "profitAreaRect": {
+    "x": 1238.25,
+    "y": 752.25,
+    "width": 281.5,
+    "height": 132,
+    "selector": ".small-kpi-v2:has-text('真实利润')",
+    "fallback": false
+  },
+  "trendRect": {
+    "x": 765.921875,
+    "y": 605.75,
+    "width": 396.96875,
+    "height": 106.5,
+    "selector": ".interactive-chart-v2",
+    "fallback": false
+  },
+  "aiPanelRect": {
+    "x": 1609.75,
+    "y": 80.75,
+    "width": 420,
+    "height": 886.5,
+    "selector": ".ai-workbench-v2",
+    "fallback": false
+  },
+  "insightCardRect": {
+    "x": 1632,
+    "y": 279.375,
+    "width": 371.25,
+    "height": 223,
+    "selector": ".ai-task-card-primary",
+    "fallback": false
+  },
+  "detailTriggerRect": {
+    "x": 1086.890625,
+    "y": 296,
+    "width": 131.109375,
+    "height": 45.25,
+    "selector": "button:has-text('查看详情')",
+    "fallback": false
+  },
+  "realProfitRect": {
+    "x": 1238.25,
+    "y": 752.25,
+    "width": 281.5,
+    "height": 132,
+    "selector": ".small-kpi-v2:has-text('真实利润')",
+    "fallback": false
+  },
+  "skuOrRankingRect": {
+    "x": 362,
+    "y": 923.5,
+    "width": 258.515625,
+    "height": 24,
+    "selector": "text=SKU 真实利润排行榜",
+    "fallback": false
+  }
+}
